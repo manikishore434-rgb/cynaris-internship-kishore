@@ -1,0 +1,42 @@
+{
+  "synthetic_dev_msa.pdf": {
+    "split": "development",
+    "deliberately_absent": ["Penalty Clauses"],
+    "expected_pages": {
+      "Executive Summary": [1],
+      "Party-wise Obligations": [2],
+      "Termination Clauses": [3],
+      "Penalty Clauses": [],
+      "Renewal Terms": [4],
+      "Flagged Risk Clauses": [4]
+    },
+    "expected_key_facts": {
+      "Executive Summary": ["Meridian Retail", "Northstar Tech", "15 January 2026", "4,50,000"],
+      "Party-wise Obligations": ["monthly status reports", "5th business day", "99.5%", "10 business days", "30 days"],
+      "Termination Clauses": ["30 days", "15-day", "60 days", "10 calendar days"],
+      "Penalty Clauses": [],
+      "Renewal Terms": ["12 months", "45 days"],
+      "Flagged Risk Clauses": ["uncapped liability", "unilaterally"]
+    }
+  },
+  "synthetic_heldout_supply.pdf": {
+    "split": "held_out",
+    "deliberately_absent": ["Renewal Terms"],
+    "expected_pages": {
+      "Executive Summary": [1],
+      "Party-wise Obligations": [2],
+      "Termination Clauses": [3],
+      "Penalty Clauses": [3],
+      "Renewal Terms": [],
+      "Flagged Risk Clauses": [4]
+    },
+    "expected_key_facts": {
+      "Executive Summary": ["Kaveri Manufacturing", "Zenith Precision", "01 March 2026", "12,00,000"],
+      "Party-wise Obligations": ["20", "30 April 2026", "12-month", "50%", "20 days"],
+      "Termination Clauses": ["insolvent", "21 days", "14 calendar days"],
+      "Penalty Clauses": ["1%", "10%", "1.5%"],
+      "Renewal Terms": [],
+      "Flagged Risk Clauses": ["intellectual property", "mutually convenient court"]
+    }
+  }
+}

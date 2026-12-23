@@ -1,0 +1,16 @@
+# Python / environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.env.*
+.ipynb_checkpoints/
+
+# Confidential client documents and outputs (never commit)
+data/
+uploads/
+outputs/
+*.pdf
+*.csv
