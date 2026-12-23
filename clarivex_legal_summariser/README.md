@@ -17,7 +17,8 @@ PDF Input (CLI main.py / Streamlit app.py)
 
 ## 3. Dataset Inspection & Legal Inputs
 - **`aiml_user_churn.csv` mismatch audit:** See [evaluation/DATASET_INSPECTION.md](evaluation/DATASET_INSPECTION.md). Direct inspection confirmed `aiml_user_churn.csv` is a `50 × 11` SaaS customer subscription churn table (`0` nulls, `0` duplicates, no legal text). It is **unrelated** to legal contract summarisation and is intentionally **not** fed into the Ollama pipeline.
-- **Synthetic & representative legal test PDFs:**
+- **Synthetic & public legal test PDFs:**
+  - `evaluation/revision_evidence/input/common_paper_mutual_nda.pdf` — **Common Paper Mutual NDA v1.0 (`CC BY 4.0`)**, unaltered open-source legal template (`3` pages, `9,069` chars, `2` overlapping chunks). See [SOURCE_AND_LICENSE.md](evaluation/revision_evidence/SOURCE_AND_LICENSE.md).
   - `evaluation/create_synthetic_contracts.py` & `ground_truth.json` — two non-confidential 4-page digital PDFs (`synthetic_dev_msa.pdf`, absent `Penalty Clauses`; `synthetic_heldout_supply.pdf`, absent `Renewal Terms`).
   - `evaluation/run_representative_contract.py` — anonymized 6-page commercial MSA (`6,422` chars, `2` overlapping chunks: pages `1–3` & `3–6`).
 - **Real Clarivex client contracts (`5 × 50–100 pages`):** Not yet delivered (kept excluded via `.gitignore`).
@@ -27,7 +28,12 @@ PDF Input (CLI main.py / Streamlit app.py)
 - **Six outputs (`prompts/*.txt`):** (1) **Executive Summary**, (2) **Party-wise Obligations**, (3) **Termination Clauses**, (4) **Penalty Clauses**, (5) **Renewal Terms**, (6) **Flagged Risk Clauses** *(labelled `[AI-Generated Finding - Requires Professional Legal Review]`)*. Entirely absent categories return `"Not Found in the Contract."`
 
 ## 5. Actual Summarisation Outputs & Evaluation Results
-**Verbatim raw outputs and the verified post-processed report are saved in [`evaluation/actual_outputs/`](evaluation/actual_outputs/):**
+**Live public-contract revision evidence (`evaluation/revision_evidence/actual_ollama_outputs/`):**
+- **Common Paper Mutual NDA (`CC BY 4.0`) — Immutable Raw Output:** [common_paper_mnda_raw.md](evaluation/revision_evidence/actual_ollama_outputs/common_paper_mnda_raw.md) (`3` pages, `2` chunks, `18/18` HTTP `200`, `0` retries, `17/18` `done=stop`, Call `#18` truncated at `num_predict=640`, `1,123.42s` ≈ `18.7 min` CPU; [metadata](evaluation/revision_evidence/actual_ollama_outputs/common_paper_mnda_metadata.json) | [log](evaluation/revision_evidence/actual_ollama_outputs/common_paper_mnda_execution.log))
+- **Common Paper Mutual NDA — Separate Verified Audit Report:** [common_paper_mnda_verified.md](evaluation/revision_evidence/actual_ollama_outputs/common_paper_mnda_verified.md) (flags `Penalty Clauses` false positive on Sec 4 & 6, missing inline `[Page X]` in Sec 1–5, `0` mismatches in complete Sec 6 tags, and Call `#18` truncation)
+- **Full revision evidence & ZIP:** [revision_evidence/README.md](evaluation/revision_evidence/README.md) | [EVALUATION_AND_SOURCE_VERIFICATION.md](evaluation/revision_evidence/EVALUATION_AND_SOURCE_VERIFICATION.md) | [clarivex_week3_revision_evidence.zip](clarivex_week3_revision_evidence.zip)
+
+**Earlier genuine raw outputs and verified 6-page MSA report (`evaluation/actual_outputs/`):**
 - **Original raw 6-page, 2-chunk output (unchanged):** [representative_commercial_msa_analysis.md](evaluation/actual_outputs/representative_commercial_msa_analysis.md) (`18/18` HTTP `200` calls, `exit 0`; active CPU `~18.8 min` across 17 non-sleep calls, wall `10,667.15s` due to laptop sleep; [metadata](evaluation/actual_outputs/representative_run_metadata.json) | [log](evaluation/actual_outputs/representative_run_execution.log))
 - **Verified post-processed 6-page report:** [representative_commercial_msa_verified.md](evaluation/actual_outputs/representative_commercial_msa_verified.md) (`12` clause/page reference fixes, contradictory `Not Found` blocks removed, Page 6 Clauses `9.1–9.5` added as *Manual Source-Reference Review*, original `num_predict=384` truncation noted honestly)
 - **Earlier 4-page synthetic runs:** [synthetic_dev_msa_analysis.md](evaluation/actual_outputs/synthetic_dev_msa_analysis.md) (`398.98s`, `16/17` facts, absent `Penalty` OK) | [synthetic_heldout_supply_analysis.md](evaluation/actual_outputs/synthetic_heldout_supply_analysis.md) (`335.35s`, `16/17` facts, absent `Renewal` OK)
@@ -46,15 +52,18 @@ PDF Input (CLI main.py / Streamlit app.py)
 | M-16 | Missing-clause detection | Synthetic Dev + Held-Out | `2 / 2` detected | `MEASURED_SYNTHETIC_SMALL_SET` |
 | M-17 | Page-reference accuracy | Synthetic Dev + Held-Out | Dev 5/5 \| Held-Out 1 off-by-one | `MEASURED_SYNTHETIC_WITH_ERRORS` |
 | M-18 | Observed factual/consistency errors | Synthetic Dev + Held-Out | Dev `2` errors \| Held-Out `1` page error | `MEASURED_SYNTHETIC_WITH_ERRORS` |
-| M-19 | Automated + mock unit suite (`tests/test_pipeline.py`) | Automated + Mock | `7 / 7` passed (`0.586s` CSV; `0.537s` rerun) | `MEASURED_PASS` |
+| M-19 / M-24 | Automated + mock unit suite (`tests/test_pipeline.py`) | Automated + Mock | `8 / 8` passed | `MEASURED_PASS` |
+| M-21–M-23 | 6p representative MSA live run & verified report | Representative 6p MSA | `18/18` HTTP `200`; `4/6` truncated; `12` ref fixes | `MEASURED_PASS_WITH_LIMITATIONS` |
+| M-25 | Common Paper MNDA live Ollama run (`CC BY 4.0`) | Public 3p MNDA | `18/18` HTTP `200`; `17/18` `stop`; `#18` truncated; `1,123.42s` | `MEASURED_PASS_WITH_LIMITATIONS` |
+| M-26 | Common Paper MNDA factual & citation audit | Public 3p MNDA | Penalty misclassified Sec 4 & 6; `0` mismatches in complete Sec 6 tags | `MEASURED_WITH_ERRORS` |
 | M-12 / M-20 | Real Clarivex contracts (5 × 50–100p) & precision/recall/F1 | Pending Real Client | `N/A` / `Not Evaluated` | `UNTESTED_PENDING_CONTRACTS` |
 | M-14 | Two-lawyer rating (`>= 4.0 / 5.0` target) | Pending Real Client | `N/A` | `UNTESTED_PENDING_LAWYERS` |
 
 ## 6. What Worked & Known Limitations
-- **Worked:** Offline-only Ollama execution (`0` cloud calls), fixed two genuine bugs via unit tests (`text_preprocessor.py` body-line deletion; `text_chunker.py` duplicate `[Page X]`), loud failure when model reload runs out of memory (HTTP `500`), Streamlit UI verified (`AppTest` + health check), actual Markdown outputs saved in repo.
+- **Worked:** Offline-only Ollama execution (`0` cloud calls), fixed two genuine bugs via unit tests (`text_preprocessor.py` body-line deletion; `text_chunker.py` duplicate `[Page X]`), loud failure when model reload runs out of memory (HTTP `500`), Streamlit UI verified (`AppTest` + health check), and genuine raw + verified Markdown outputs saved for both a **public CC BY 4.0 Common Paper MNDA** and a **6-page representative MSA**.
 - **Limitations:**
-  - *3B model errors & token cap:* Dev Risk #8 misattributed Vendor SLA to `Client 2.2`; Dev Risk #10 contradicted the 45-day non-renewal notice; Held-Out Penalty cited `[Page 4]` vs `[Page 3]`; 6-page run saw `Termination` cite section numbers (`[Page 7.1]`–`[Page 7.4]`), `Penalty` append contradictory `Not Found` bullets, and `num_predict=384` truncate 4 section tails (cutting off Page 6 risks). Human lawyer review is mandatory.
-  - *Hardware/disk:* `C:` stays tight (`~0.36 GB` free); closing Chrome raised free VM to `4.31 GB` enabling the 2-chunk run (`0.81 GB` free VM after warm run). Active CPU speed is `~25–80s` per call (`llama3.2:3b`).
+  - *3B model errors & token cap:* Common Paper MNDA misclassified Sections 4 & 6 under `Penalty Clauses` (true answer: `Not Found in the Contract.`), omitted inline `[Page X]` tags in Sections 1–5, hit `num_predict=640` truncation on Call `#18`, and left empty trailing `### Not Found` headings. Earlier Dev Risk #8 misattributed Vendor SLA to `Client 2.2`; Dev Risk #10 contradicted the 45-day non-renewal notice; Held-Out Penalty cited `[Page 4]` vs `[Page 3]`; 6-page MSA saw `Termination` cite section numbers (`[Page 7.1]`–`[Page 7.4]`) and `num_predict=384` truncate 4 tails. Human lawyer review is mandatory.
+  - *Hardware/disk:* `C:` stays tight (`~0.14 GB` free); models stay safely on `D:\ollama_models`. Active CPU speed is `~26–132s` per call (`llama3.2:3b`, ~`18.7 min` for a 3-page 2-chunk contract).
   - *Pending client deliverables:* 5 Clarivex sample contracts (`M-12`, `M-20`) and Week 5 two-lawyer evaluation (`M-14`).
 
 ## 7. Quick Run (Windows PowerShell)

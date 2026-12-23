@@ -13,18 +13,20 @@ if str(PROJECT_ROOT) not in sys.path:
 import pymupdf
 from fpdf import FPDF
 
-from modules.ollama_client import OllamaClient
+from modules.ollama_client import OllamaClient, OllamaError
 from modules.report_generator import REPORT_ORDER, generate_markdown_report
 from modules.summariser import analyse_contract_path
 
 EVIDENCE_DIR = Path(__file__).resolve().parent / "revision_evidence"
 INPUT_DIR = EVIDENCE_DIR / "input"
+ACTUAL_OUT_DIR = EVIDENCE_DIR / "actual_ollama_outputs"
 PDF_PATH = INPUT_DIR / "common_paper_mutual_nda.pdf"
 MODEL_NAME = "llama3.2:3b"
-CHUNK_CHARS = 5200
+CHUNK_CHARS = 6600
 OVERLAP_CHARS = 400
-NUM_PREDICT = 768
+NUM_PREDICT = 640
 TIMEOUT_SECONDS = 360
+MAX_RETRIES = 1
 
 
 def _plain_legal_text(md_text: str) -> str:
@@ -86,16 +88,34 @@ class EvidenceOllamaClient(OllamaClient):
     ) -> str:
         t0 = time.perf_counter()
         tokens = NUM_PREDICT if num_predict is None else num_predict
-        response = super().generate(
-            model=model,
-            prompt=prompt,
-            temperature=temperature,
-            num_predict=tokens,
-        )
+        response: str | None = None
+        last_err: Exception | None = None
+        attempts = 0
+        for attempt in range(MAX_RETRIES + 1):
+            attempts = attempt + 1
+            try:
+                response = super().generate(
+                    model=model,
+                    prompt=prompt,
+                    temperature=temperature,
+                    num_predict=tokens,
+                )
+                break
+            except OllamaError as exc:
+                last_err = exc
+                print(
+                    f"  [Ollama retry {attempts}/{MAX_RETRIES + 1}] {exc}",
+                    flush=True,
+                )
+                if attempt < MAX_RETRIES:
+                    time.sleep(2)
+        if response is None:
+            raise OllamaError(f"Failed after {attempts} attempt(s): {last_err}")
         elapsed = round(time.perf_counter() - t0, 2)
         entry = {
             "call_index": len(self.call_log) + 1,
             "elapsed_seconds": elapsed,
+            "attempts": attempts,
             "prompt_chars": len(prompt),
             "output_chars": len(response),
             "num_predict": tokens,
@@ -143,7 +163,8 @@ def main() -> None:
     )
     total_wall = round(time.perf_counter() - t0, 2)
 
-    out_md = EVIDENCE_DIR / "actual_ollama_summary.md"
+    ACTUAL_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_md = ACTUAL_OUT_DIR / "common_paper_mnda_raw.md"
     out_md.write_text(generate_markdown_report(result), encoding="utf-8")
 
     # Save exact section completeness & truncation diagnostics
@@ -171,7 +192,7 @@ def main() -> None:
         "sections_present": list(REPORT_ORDER),
         "call_log": client.call_log,
     }
-    (EVIDENCE_DIR / "run_metadata.json").write_text(
+    (ACTUAL_OUT_DIR / "common_paper_mnda_metadata.json").write_text(
         json.dumps(meta, indent=2), encoding="utf-8"
     )
     print(
