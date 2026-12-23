@@ -37,6 +37,8 @@ class OllamaClient:
     ) -> None:
         self.base_url = _validate_local_url(base_url)
         self.timeout_seconds = timeout_seconds
+        self.last_done_reason: str | None = None
+        self.last_truncated: bool = False
 
     def is_available(self) -> bool:
         """Return True if the local Ollama service responds on /api/tags."""
@@ -64,16 +66,25 @@ class OllamaClient:
         models = payload.get("models", [])
         return [str(entry["name"]) for entry in models if "name" in entry]
 
-    def generate(self, model: str, prompt: str, temperature: float = 0.1) -> str:
+    def generate(
+        self,
+        model: str,
+        prompt: str,
+        temperature: float = 0.1,
+        num_predict: int | None = None,
+    ) -> str:
         """Send a prompt to a local Ollama model and return its text response."""
         if not model:
             raise OllamaError("No Ollama model selected.")
         endpoint = f"{self.base_url}/api/generate"
+        options: dict[str, int | float] = {"temperature": temperature}
+        if num_predict is not None:
+            options["num_predict"] = num_predict
         body = {
             "model": model,
             "prompt": prompt,
             "stream": False,
-            "options": {"temperature": temperature},
+            "options": options,
         }
         try:
             response = requests.post(endpoint, json=body, timeout=self.timeout_seconds)
@@ -97,5 +108,14 @@ class OllamaClient:
         if not isinstance(text, str) or not text.strip():
             raise OllamaError(
                 f"Ollama model '{model}' returned an empty or invalid response."
+            )
+        done_reason = payload.get("done_reason")
+        self.last_done_reason = str(done_reason) if done_reason is not None else None
+        self.last_truncated = self.last_done_reason == "length"
+        if self.last_truncated:
+            logger.warning(
+                "Ollama response for model '%s' hit num_predict limit (done_reason=length); "
+                "output may be truncated.",
+                model,
             )
         return text.strip()

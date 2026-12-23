@@ -14,7 +14,11 @@ import pymupdf
 import requests
 
 from evaluation.evaluate_outputs import check_clause_coverage, evaluate_lawyer_ratings
-from modules.clause_extractor import NOT_FOUND_TEXT, extract_category_across_chunks
+from modules.clause_extractor import (
+    NOT_FOUND_TEXT,
+    extract_category_across_chunks,
+    strip_contradictory_not_found,
+)
 from modules.ollama_client import OllamaClient, OllamaError
 from modules.pdf_extractor import extract_pdf_from_bytes, extract_pdf_from_path
 from modules.report_generator import REPORT_ORDER, save_reports
@@ -184,6 +188,26 @@ class AutomatedPipelineTests(unittest.TestCase):
         ):
             with self.assertRaises(OllamaError):
                 client.generate("llama3.2:3b", "hi")
+
+        with patch(
+            "modules.ollama_client.requests.post",
+            return_value=_FakeResponse(
+                200, {"response": "Partial text...", "done_reason": "length"}
+            ),
+        ):
+            out = client.generate("llama3.2:3b", "hi", num_predict=10)
+            self.assertEqual(out, "Partial text...")
+            self.assertTrue(client.last_truncated)
+
+    def test_strip_contradictory_not_found_preserves_real_absent(self) -> None:
+        self.assertEqual(strip_contradictory_not_found(NOT_FOUND_TEXT), NOT_FOUND_TEXT)
+        mixed = (
+            "1. Liquidated damages: 0.5% per day [Page 5].\n\n"
+            "### Not Found in the Contract\n- Late payment charges\n- Penalties\n"
+        )
+        cleaned = strip_contradictory_not_found(mixed)
+        self.assertIn("Liquidated damages", cleaned)
+        self.assertNotIn("Not Found in the Contract", cleaned)
 
 
 class MockIntegrationTests(unittest.TestCase):

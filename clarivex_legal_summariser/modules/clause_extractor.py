@@ -1,6 +1,7 @@
 """Prompt-driven clause extraction for the five core non-risk categories."""
 
 import logging
+import re
 from pathlib import Path
 
 from modules.ollama_client import OllamaClient, OllamaError
@@ -40,6 +41,30 @@ def _is_not_found(response: str) -> bool:
     """Return True when the model reports that a clause category was absent."""
     cleaned = response.strip().rstrip(".").lower()
     return cleaned == "not found in the contract"
+
+
+def strip_contradictory_not_found(text: str) -> str:
+    """Remove trailing 'Not Found' blocks only when real extracted items exist."""
+    cleaned = text.strip()
+    if not cleaned or _is_not_found(cleaned):
+        return cleaned
+
+    # Remove trailing markdown "### Not Found in the Contract" sections appended
+    # after real clauses were already extracted.
+    cleaned = re.sub(
+        r"\n+#{1,4}\s*Not Found in the Contract[^\n]*\n(?:[-*+]\s+[^\n]*\n?|\s*Not Found[^\n]*\n?)*$",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    ).strip()
+    # Remove a lone trailing "Not Found in the Contract." line after real items.
+    cleaned = re.sub(
+        r"\n+\s*Not Found in the Contract\.?\s*$",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    ).strip()
+    return cleaned if cleaned else NOT_FOUND_TEXT
 
 
 def extract_category_across_chunks(
@@ -94,7 +119,8 @@ def extract_category_across_chunks(
     if not findings:
         return f"{NOT_FOUND_TEXT}{warning_note}" if warning_note else NOT_FOUND_TEXT
     if len(findings) == 1:
-        return f"{findings[0]}{warning_note}"
+        single = strip_contradictory_not_found(findings[0])
+        return f"{single}{warning_note}"
 
     combined = "\n\n".join(findings)
     consolidated = consolidate_findings(
@@ -103,6 +129,7 @@ def extract_category_across_chunks(
         title=CLAUSE_TITLES[category_key],
         combined_text=combined,
     )
+    consolidated = strip_contradictory_not_found(consolidated)
     return f"{consolidated}{warning_note}"
 
 
@@ -115,12 +142,18 @@ def consolidate_findings(
     """Synthesise multi-chunk findings into one clean, grounded section."""
     synthesis_prompt = (
         f"You are consolidating extracted legal findings for **{title}**.\n"
-        "Combine duplicate points, preserve exact names/dates/amounts, and keep every "
-        "original [Page X] citation.\n"
+        "Combine duplicate points and preserve exact names, dates, amounts, and clauses.\n"
         "STRICT RULES:\n"
         "- Do NOT add any fact not explicitly present in the extracted findings below.\n"
-        f"- If no valid finding exists, output exactly: {NOT_FOUND_TEXT}\n\n"
+        "- Keep clause numbers (e.g., Section 7.1) separate from PDF page numbers (e.g., [Page 4]). "
+        "Never write a clause number inside [Page ...].\n"
+        "- Do NOT append a 'Not Found in the Contract' section if valid findings are listed.\n"
+        f"- Output exactly '{NOT_FOUND_TEXT}' ONLY when zero valid findings exist.\n\n"
         f"EXTRACTED FINDINGS:\n{combined_text}"
     )
     result = client.generate(model=model, prompt=synthesis_prompt)
-    return NOT_FOUND_TEXT if _is_not_found(result) else result
+    return (
+        NOT_FOUND_TEXT
+        if _is_not_found(result)
+        else strip_contradictory_not_found(result)
+    )

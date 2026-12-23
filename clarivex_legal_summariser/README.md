@@ -15,31 +15,28 @@ PDF Input (CLI main.py / Streamlit app.py)
 ```
 `OllamaClient` strictly allows `127.0.0.1`, `localhost`, and `::1` only (external URLs raise `ValueError`).
 
-## 3. Data Preparation & PDF Processing
-- **No confidential client contracts committed:** Real Clarivex PDFs (5 x 50–100 pages) have not yet been delivered.
-- **Synthetic test set (`evaluation/create_synthetic_contracts.py` & `ground_truth.json`):** Two clearly labelled, non-confidential 4-page digital PDFs with separate facts, entities, and deliberately absent clauses:
-  - *Development:* `synthetic_dev_msa.pdf` (absent clause: **Penalty Clauses**)
-  - *Held-Out:* `synthetic_heldout_supply.pdf` (absent clause: **Renewal Terms**)
-- **Extraction, cleaning & chunking:** PyMuPDF extracts text page-by-page (tracking empty and likely scanned PDFs). Preprocessor repairs broken line-break hyphens and strips repeated headers/footers only from the top/bottom 2 margin lines. Chunker groups/splits pages into ordered overlapping chunks (`chunk_chars=6000`, `overlap_chars=600`) carrying exact `[Page X]` tags.
+## 3. Dataset Inspection & Legal Inputs
+- **`aiml_user_churn.csv` mismatch audit:** See [evaluation/DATASET_INSPECTION.md](evaluation/DATASET_INSPECTION.md). Direct inspection confirmed `aiml_user_churn.csv` is a `50 × 11` SaaS customer subscription churn table (`0` nulls, `0` duplicates, no legal text). It is **unrelated** to legal contract summarisation and is intentionally **not** fed into the Ollama pipeline.
+- **Synthetic & representative legal test PDFs:**
+  - `evaluation/create_synthetic_contracts.py` & `ground_truth.json` — two non-confidential 4-page digital PDFs (`synthetic_dev_msa.pdf`, absent `Penalty Clauses`; `synthetic_heldout_supply.pdf`, absent `Renewal Terms`).
+  - `evaluation/run_representative_contract.py` — anonymized 6-page commercial MSA (`6,422` chars, `2` overlapping chunks: pages `1–3` & `3–6`).
+- **Real Clarivex client contracts (`5 × 50–100 pages`):** Not yet delivered (kept excluded via `.gitignore`).
 
 ## 4. Local LLM & Six Required Outputs
-- **Runtime:** Ollama `0.40.25` on `http://127.0.0.1:11434` | **Model:** `llama3.2:3b` (`3.2B`, `Q4_K_M`, `1,925.85 MB` stored under `D:\ollama_models`, CPU only, default context `4096`).
-- **Six outputs (`prompts/*.txt`):** (1) **Executive Summary**, (2) **Party-wise Obligations**, (3) **Termination Clauses**, (4) **Penalty Clauses**, (5) **Renewal Terms**, (6) **Flagged Risk Clauses** *(prefixed with `[AI-Generated Finding - Requires Professional Legal Review]`)*. Entirely absent categories return `"Not Found in the Contract."`
+- **Runtime:** Ollama `0.40.25` on `http://127.0.0.1:11434` | **Model:** `llama3.2:3b` (`3.2B`, `Q4_K_M`, `1,925.85 MB` under `D:\ollama_models`, CPU only, context `4096`).
+- **Six outputs (`prompts/*.txt`):** (1) **Executive Summary**, (2) **Party-wise Obligations**, (3) **Termination Clauses**, (4) **Penalty Clauses**, (5) **Renewal Terms**, (6) **Flagged Risk Clauses** *(labelled `[AI-Generated Finding - Requires Professional Legal Review]`)*. Entirely absent categories return `"Not Found in the Contract."`
 
-## 5. Actual Evaluation Results (`evaluation/evaluation_metrics.csv`)
-
-### Real Local LLM Runs (`llama3.2:3b`, CPU — Pre-Prompt-Edit Evidence)
-| Split | Contract | Pages / Chunks | Runtime | Key Fact Recall | Deliberately Absent Clause | Page Citations | Observed Errors |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **Synthetic Dev** | `synthetic_dev_msa.pdf` | 4 / 1 | `399.01s` | `16 / 17` | Penalty → detected absent | 5/5 right pages (2 alt fmt) | Risk #8 SLA misattributed (`2.2` vs `2.1`); Risk #10 contradicted 45-day notice |
-| **Synthetic Held-Out** | `synthetic_heldout_supply.pdf` | 4 / 1 | `335.38s` | `16 / 17` | Renewal → detected absent | 1 off-by-one (`[Page 4]` vs `[Page 3]`) | Off-by-one page tag; subjective "unbalanced" risk flag |
+## 5. Actual Summarisation Outputs & Evaluation Results
+**Verbatim raw outputs and the verified post-processed report are saved in [`evaluation/actual_outputs/`](evaluation/actual_outputs/):**
+- **Original raw 6-page, 2-chunk output (unchanged):** [representative_commercial_msa_analysis.md](evaluation/actual_outputs/representative_commercial_msa_analysis.md) (`18/18` HTTP `200` calls, `exit 0`; active CPU `~18.8 min` across 17 non-sleep calls, wall `10,667.15s` due to laptop sleep; [metadata](evaluation/actual_outputs/representative_run_metadata.json) | [log](evaluation/actual_outputs/representative_run_execution.log))
+- **Verified post-processed 6-page report:** [representative_commercial_msa_verified.md](evaluation/actual_outputs/representative_commercial_msa_verified.md) (`12` clause/page reference fixes, contradictory `Not Found` blocks removed, Page 6 Clauses `9.1–9.5` added as *Manual Source-Reference Review*, original `num_predict=384` truncation noted honestly)
+- **Earlier 4-page synthetic runs:** [synthetic_dev_msa_analysis.md](evaluation/actual_outputs/synthetic_dev_msa_analysis.md) (`398.98s`, `16/17` facts, absent `Penalty` OK) | [synthetic_heldout_supply_analysis.md](evaluation/actual_outputs/synthetic_heldout_supply_analysis.md) (`335.35s`, `16/17` facts, absent `Renewal` OK)
+- **Dataset inspection & metrics:** [DATASET_INSPECTION.md](evaluation/DATASET_INSPECTION.md) | [evaluation_metrics.csv](evaluation/evaluation_metrics.csv) | [actual_outputs/README.md](evaluation/actual_outputs/README.md)
 
 ### Summary Metric Table (Matches `evaluation/evaluation_metrics.csv`)
 | ID | Metric | Category | Measured Value | Status |
 | --- | --- | --- | --- | --- |
-| M-01 | Module imports (11 targets) | Automated | `11 / 11` | `MEASURED_PASS` |
-| M-02 | Cloud API dependency scan | Automated | `0` hits | `MEASURED_PASS` |
-| M-03 | Non-local Ollama URL blocking | Automated | Rejected (`ValueError`) | `MEASURED_PASS` |
+| M-01–M-03 | Imports, cloud scan, localhost URL block | Automated | `11/11`, `0` hits, `ValueError` | `MEASURED_PASS` |
 | M-04–M-07 | 60-page PDF, margin clean, chunking, scan detect | Automated | All passed (bugs fixed) | `MEASURED_PASS` |
 | M-08–M-09 | Mock end-to-end pipeline & MD/PDF export | Mock Only | `4/6` found, `2/6` Not Found | `MEASURED_PASS_MOCK_ONLY` |
 | M-10 | Streamlit startup (`/_stcore/health`) | Automated | HTTP `200` (`ok`), `AppTest` 6 tabs | `MEASURED_PASS` |
@@ -53,24 +50,14 @@ PDF Input (CLI main.py / Streamlit app.py)
 | M-12 / M-20 | Real Clarivex contracts (5 × 50–100p) & precision/recall/F1 | Pending Real Client | `N/A` / `Not Evaluated` | `UNTESTED_PENDING_CONTRACTS` |
 | M-14 | Two-lawyer rating (`>= 4.0 / 5.0` target) | Pending Real Client | `N/A` | `UNTESTED_PENDING_LAWYERS` |
 
-## 6. What Worked
-- Strictly offline Ollama integration (`llama3.2:3b` on `D:\ollama_models`, `0` cloud API calls).
-- Caught and fixed two real bugs via unit tests: full-page margin filter deleting body text (`text_preprocessor.py`) and duplicate `[Page X]` prefix on oversized pages (`text_chunker.py`).
-- Added missing-model pre-check (`summariser.py`) and partial/total chunk failure handling (`clause_extractor.py`, `risk_analyser.py`).
-- Verified Streamlit dashboard startup (`HTTP 200 ok`) and all 6 tabs via `AppTest`, plus Markdown and A4 PDF report exports.
+## 6. What Worked & Known Limitations
+- **Worked:** Offline-only Ollama execution (`0` cloud calls), fixed two genuine bugs via unit tests (`text_preprocessor.py` body-line deletion; `text_chunker.py` duplicate `[Page X]`), loud failure when model reload runs out of memory (HTTP `500`), Streamlit UI verified (`AppTest` + health check), actual Markdown outputs saved in repo.
+- **Limitations:**
+  - *3B model errors & token cap:* Dev Risk #8 misattributed Vendor SLA to `Client 2.2`; Dev Risk #10 contradicted the 45-day non-renewal notice; Held-Out Penalty cited `[Page 4]` vs `[Page 3]`; 6-page run saw `Termination` cite section numbers (`[Page 7.1]`–`[Page 7.4]`), `Penalty` append contradictory `Not Found` bullets, and `num_predict=384` truncate 4 section tails (cutting off Page 6 risks). Human lawyer review is mandatory.
+  - *Hardware/disk:* `C:` stays tight (`~0.36 GB` free); closing Chrome raised free VM to `4.31 GB` enabling the 2-chunk run (`0.81 GB` free VM after warm run). Active CPU speed is `~25–80s` per call (`llama3.2:3b`).
+  - *Pending client deliverables:* 5 Clarivex sample contracts (`M-12`, `M-20`) and Week 5 two-lawyer evaluation (`M-14`).
 
-## 7. Known Errors & Limitations
-- **3B model reasoning limits:** Off-by-one page citation (`[Page 4]` vs `[Page 3]`), SLA misattribution (`Client 2.2` vs `Vendor 2.1`), and self-contradiction on the 45-day non-renewal notice. Human lawyer review is mandatory.
-- **Prompt wording refined (not yet re-run live):** Updated all 6 prompts to cite the immediately preceding `[Page X]` tag and output `"Not Found in the Contract."` only when an entire category is absent.
-- **Hardware & disk constraints:** `~5.6–6.6 min` per 4-page contract on CPU (`15.65 GB` RAM, `1.10 GB` free while warm); `C:` had `0.09 GB` free during final QA (free space before larger runs; 50–100 page real LLM runtime not yet benchmarked).
-- **Small evaluation set:** `n=2` synthetic 4-page PDFs cannot support generalisable precision/recall/F1 claims.
-
-## 8. Pending Real Contract & Lawyer Evaluation
-- Delivery of the **5 Clarivex sample contracts** (50–100 pages each) and confirmation of scan/OCR scope and clause definitions (`M-12`, `M-20`).
-- **Two-lawyer evaluation** against the `>= 4.0 / 5.0` target (planned Week 5, `M-14`).
-- No real client contract evaluation or lawyer validation has been completed yet.
-
-## 9. Quick Run (Windows PowerShell)
+## 7. Quick Run (Windows PowerShell)
 ```powershell
 cd <repo-root>\clarivex_legal_summariser
 ..\venv\Scripts\Activate.ps1
@@ -80,4 +67,3 @@ python main.py --pdf <contract.pdf> --model llama3.2:3b
 streamlit run app.py
 ```
 Details: [WEEK_3_FINAL_COMPLETION_REPORT.md](WEEK_3_FINAL_COMPLETION_REPORT.md) | [WEEK_3_FINAL_COMPLETION_REPORT.pdf](WEEK_3_FINAL_COMPLETION_REPORT.pdf) | [pipeline_demo.ipynb](notebooks/pipeline_demo.ipynb).
-*(Keep client PDFs, outputs, and confidential CSVs out of Git via `.gitignore`.)*
