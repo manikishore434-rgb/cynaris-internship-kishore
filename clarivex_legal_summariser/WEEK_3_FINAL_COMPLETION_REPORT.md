@@ -129,8 +129,7 @@ PDF Input (CLI main.py / Streamlit app.py)
 - Pipeline generation throughput: **`~5.7–6.0 tok/s`** on CPU (`prompt processing ~46.2 tok/s`).
 - Preserved outputs in local secondary-drive test directory (`<local-D-drive-test-outputs>\`): `real_eval_results.json`, `synthetic_dev_msa_analysis.{md,pdf}` (`4p`), `synthetic_heldout_supply_analysis.{md,pdf}` (`3p`).
 
-### E. Client Evaluation Status (`aiml_user_churn.csv` & Sample Contracts)
-- **`aiml_user_churn.csv`:** Week 1 confirmed this `50 × 11` customer churn file is unrelated to legal contracts; excluded from the pipeline.
+### E. Client Evaluation Status
 - **5 Clarivex sample contracts (50–100 pages):** **BLOCKED** — not yet delivered.
 - **Two-lawyer rating (`>= 4.0 / 5.0` target):** **BLOCKED** — scheduled for Week 5.
 
