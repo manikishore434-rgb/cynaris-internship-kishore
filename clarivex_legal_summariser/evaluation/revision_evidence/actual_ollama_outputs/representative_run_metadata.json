@@ -1,0 +1,11 @@
+{
+  "source_document": "representative_commercial_msa.pdf (anonymized, non-confidential)",
+  "model": "llama3.2:3b",
+  "page_count": 6,
+  "total_chars": 6422,
+  "chunk_count": 2,
+  "chunk_chars": 4200,
+  "overlap_chars": 400,
+  "elapsed_seconds": 10667.15,
+  "prompts_version": "post-grounding-refinement"
+}
