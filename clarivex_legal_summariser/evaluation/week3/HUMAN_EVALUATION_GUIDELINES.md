@@ -14,7 +14,7 @@ Use [`HUMAN_EVALUATION_TEMPLATE.csv`](HUMAN_EVALUATION_TEMPLATE.csv) to score ea
 - Leave absent clauses unpenalised **only** when the output honestly reports absence (`"Not Found in the Contract."` / `"Not found in the provided document."`).
 
 ### Required CSV Columns
-`reviewer_id`, `contract_id`, `output_type`, `evaluation_date` (`YYYY-MM-DD`), the **6 rating columns** (`1`–`5` integers), and `reviewer_comments`.
+`reviewer_id`, `reviewer_role` (`lawyer`, `legal_associate`, or `technical_reviewer` — **never** label a non-lawyer as a lawyer), `contract_id`, `output_type`, `evaluation_date` (`YYYY-MM-DD`), the **6 rating columns** (`1`–`5` integers), and `reviewer_comments`.
 
 ### Six Rating Criteria (1–5 Scale)
 

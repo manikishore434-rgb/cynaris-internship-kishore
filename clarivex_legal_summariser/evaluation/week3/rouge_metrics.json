@@ -1,0 +1,23 @@
+{
+  "generated_utc": "2026-12-24T01:58:35.715325+00:00",
+  "status": "NOT_EVALUATED",
+  "reason": "Independent human-written reference summaries are incomplete.",
+  "references_file": "HUMAN_REFERENCE_SUMMARIES_TEMPLATE.csv",
+  "split_filter": "all_manifest_splits",
+  "validation_issue_count": 24,
+  "sample_issues": [
+    "Row 2: missing/placeholder reference for (contract_01, 'Executive Summary')",
+    "Row 3: missing/placeholder reference for (contract_01, 'Party-wise Obligations')",
+    "Row 4: missing/placeholder reference for (contract_01, 'Termination Clauses')",
+    "Row 5: missing/placeholder reference for (contract_01, 'Penalty Clauses')",
+    "Row 6: missing/placeholder reference for (contract_01, 'Renewal Terms')",
+    "Row 7: missing/placeholder reference for (contract_01, 'Flagged Risk Clauses')",
+    "Row 8: missing/placeholder reference for (contract_02, 'Executive Summary')",
+    "Row 9: missing/placeholder reference for (contract_02, 'Party-wise Obligations')",
+    "Row 10: missing/placeholder reference for (contract_02, 'Termination Clauses')",
+    "Row 11: missing/placeholder reference for (contract_02, 'Penalty Clauses')"
+  ],
+  "evaluated_documents": 0,
+  "evaluated_summaries": 0,
+  "results": []
+}

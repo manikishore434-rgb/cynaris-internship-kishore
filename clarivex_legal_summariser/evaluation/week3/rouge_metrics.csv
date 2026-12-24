@@ -1,0 +1,2 @@
+scope,contract_id,output_category,rouge1_f1,rouge2_f1,rougeL_f1,backend,status,notes
+aggregate,ALL,ALL,NOT_EVALUATED,NOT_EVALUATED,NOT_EVALUATED,none_executed,NOT_EVALUATED_PENDING_HUMAN_REFERENCES,24 validation issue(s) in HUMAN_REFERENCE_SUMMARIES_TEMPLATE.csv

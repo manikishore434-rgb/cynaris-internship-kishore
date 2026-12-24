@@ -63,5 +63,11 @@ All splits are strictly **document-level** (zero overlapping chunks shared acros
 - **Clarivex Client Metrics:** The 5 real client contracts (50-100 pages) and 2-lawyer ratings (target >= 4.0 / 5.0, Week 5) remain external client dependencies.
 - **Small Held-Out Sample (`n = 1` annotated held-out contract):** `synthetic_heldout_supply.pdf` demonstrates an un-tuned document-level held-out check, NOT statistical generalisation across 50-100 page legal contracts.
 
-## 5. Dataset Mismatch Notice (`aiml_user_churn.csv`)
+## 5. Independent Workflow Status & Readiness Gate
+- **COMPLETED:** Automated source-evidence audit ([`INDEPENDENT_QUALITY_AUDIT.md`](INDEPENDENT_QUALITY_AUDIT.md) — `0` unsupported `%` / `INR` tokens across all 4 PDFs), reproducible ROUGE evaluator (`evaluation/evaluate_rouge.py`), and submission readiness gate ([`SUBMISSION_READINESS.md`](SUBMISSION_READINESS.md) → `PARTIAL_READY_PENDING_HUMAN_INPUT`).
+- **NOT EVALUATED:** ROUGE-1 / ROUGE-2 / ROUGE-L ([`ROUGE_EVALUATION_REPORT.md`](ROUGE_EVALUATION_REPORT.md), [`rouge_metrics.csv`](rouge_metrics.csv)).
+- **PENDING HUMAN INPUT:** [`HUMAN_REFERENCE_SUMMARIES_TEMPLATE.csv`](HUMAN_REFERENCE_SUMMARIES_TEMPLATE.csv) (`0/24`), [`HUMAN_EVALUATION_TEMPLATE.csv`](HUMAN_EVALUATION_TEMPLATE.csv) (`0/24`), [`HUMAN_EVALUATION_RESULTS.md`](HUMAN_EVALUATION_RESULTS.md).
+- **BLOCKED BY MISSING DATA:** 5 real Clarivex client contracts (`50–100` pages) and 2-lawyer ratings (`>= 4.0 / 5.0`).
+
+## 6. Dataset Mismatch Notice (`aiml_user_churn.csv`)
 `data/raw/aiml_user_churn.csv` (`50 x 11`, SaaS churn integers/categories, 0 legal text) is **excluded** from legal summarisation and evaluation. See `evaluation/DATASET_INSPECTION.md`.

@@ -77,10 +77,12 @@ Four distinct, non-confidential legal PDFs were executed end-to-end through the 
 
 ---
 
-## 5. Pending Evaluation Dependencies & Templates
+## 5. Pending Evaluation Dependencies & Independent Workflow
 
-- **ROUGE-1 / ROUGE-2 / ROUGE-L (`NOT EVALUATED`):** `evaluation/ground_truth.json` contains short key-fact substrings and absent labels, **not** prose reference summaries. To compute ROUGE honestly without LLM self-evaluation, independent human annotators must populate [`evaluation/week3/ROUGE_REFERENCE_TEMPLATE.csv`](../../evaluation/week3/ROUGE_REFERENCE_TEMPLATE.csv). Once populated, run lowercase alphanumeric tokenization with Porter stemming (`use_stemmer=True`) and write `evaluation/week3/rouge_metrics.csv`.
-- **Human / Lawyer Evaluation (`PENDING`):** Zero lawyer ratings exist yet. Use [`evaluation/week3/HUMAN_EVALUATION_TEMPLATE.csv`](../../evaluation/week3/HUMAN_EVALUATION_TEMPLATE.csv) and [`evaluation/week3/HUMAN_EVALUATION_GUIDELINES.md`](../../evaluation/week3/HUMAN_EVALUATION_GUIDELINES.md) to collect independent 1–5 ratings across all six criteria (factual correctness, summary completeness, clause extraction accuracy, source citation correctness, risk identification quality, clarity & readability) from two lawyers targeting `>= 4.0 / 5.0`.
+- **COMPLETED:** Real offline `llama3.2:3b` pipeline & `28/28` structured outputs (`outputs/week3/`), document-level split manifest, automated metrics (`metrics.csv`), independent source-evidence audit (`INDEPENDENT_QUALITY_AUDIT.md`: **`0` unsupported `%` / `INR` tokens** across 4 PDFs), reproducible ROUGE evaluator (`evaluation/evaluate_rouge.py`), and submission readiness gate (`SUBMISSION_READINESS.md` → `PARTIAL_READY_PENDING_HUMAN_INPUT`).
+- **NOT EVALUATED:** **ROUGE-1 / ROUGE-2 / ROUGE-L** (`rouge_metrics.csv`, `ROUGE_EVALUATION_REPORT.md`). Zero independent human-written prose references exist.
+- **PENDING HUMAN INPUT:** Complete [`HUMAN_REFERENCE_SUMMARIES_TEMPLATE.csv`](../../evaluation/week3/HUMAN_REFERENCE_SUMMARIES_TEMPLATE.csv) per [`REFERENCE_ANNOTATION_GUIDELINES.md`](../../evaluation/week3/REFERENCE_ANNOTATION_GUIDELINES.md) (then run `python evaluation/evaluate_rouge.py --split held_out`), and collect independent 1–5 ratings in [`HUMAN_EVALUATION_TEMPLATE.csv`](../../evaluation/week3/HUMAN_EVALUATION_TEMPLATE.csv) per [`HUMAN_EVALUATION_GUIDELINES.md`](../../evaluation/week3/HUMAN_EVALUATION_GUIDELINES.md) (results tracker: [`HUMAN_EVALUATION_RESULTS.md`](../../evaluation/week3/HUMAN_EVALUATION_RESULTS.md)).
+- **BLOCKED BY MISSING DATA:** Five real Clarivex sample contracts (`50–100` pages) and two-lawyer ratings targeting `>= 4.0 / 5.0` (scheduled Week 5).
 
 ## 6. Recommended Next Steps (Week 4–5)
 

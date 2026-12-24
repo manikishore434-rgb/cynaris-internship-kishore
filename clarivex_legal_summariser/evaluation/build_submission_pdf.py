@@ -486,6 +486,7 @@ def build_zip() -> None:
         "evaluation/build_week3_package.py",
         "evaluation/build_submission_pdf.py",
         "evaluation/evaluate_outputs.py",
+        "evaluation/evaluate_rouge.py",
         "evaluation/ground_truth.json",
         "evaluation/DATASET_INSPECTION.md",
     ]
