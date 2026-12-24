@@ -1,0 +1,25 @@
+reviewer_id,contract_id,output_type,evaluation_date,factual_correctness,summary_completeness,clause_extraction_accuracy,source_citation_correctness,risk_identification_quality,clarity_and_readability,reviewer_comments
+,contract_01,Executive Summary,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_01,Party-wise Obligations,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_01,Termination Clauses,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_01,Penalty Clauses,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_01,Renewal Terms,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_01,Flagged Risk Clauses,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_02,Executive Summary,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_02,Party-wise Obligations,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_02,Termination Clauses,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_02,Penalty Clauses,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_02,Renewal Terms,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_02,Flagged Risk Clauses,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_03,Executive Summary,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_03,Party-wise Obligations,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_03,Termination Clauses,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_03,Penalty Clauses,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_03,Renewal Terms,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_03,Flagged Risk Clauses,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_04,Executive Summary,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_04,Party-wise Obligations,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_04,Termination Clauses,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_04,Penalty Clauses,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_04,Renewal Terms,,,,,,,,PENDING_HUMAN_REVIEW
+,contract_04,Flagged Risk Clauses,,,,,,,,PENDING_HUMAN_REVIEW

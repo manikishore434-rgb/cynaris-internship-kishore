@@ -1,0 +1,25 @@
+contract_id,filename,output_type,reference_summary_text,annotator_id,annotation_date,notes
+contract_01,common_paper_mutual_nda.pdf,Executive Summary,,,,PENDING_HUMAN_REFERENCE
+contract_01,common_paper_mutual_nda.pdf,Party-wise Obligations,,,,PENDING_HUMAN_REFERENCE
+contract_01,common_paper_mutual_nda.pdf,Termination Clauses,,,,PENDING_HUMAN_REFERENCE
+contract_01,common_paper_mutual_nda.pdf,Penalty Clauses,,,,PENDING_HUMAN_REFERENCE
+contract_01,common_paper_mutual_nda.pdf,Renewal Terms,,,,PENDING_HUMAN_REFERENCE
+contract_01,common_paper_mutual_nda.pdf,Flagged Risk Clauses,,,,PENDING_HUMAN_REFERENCE
+contract_02,representative_commercial_msa.pdf,Executive Summary,,,,PENDING_HUMAN_REFERENCE
+contract_02,representative_commercial_msa.pdf,Party-wise Obligations,,,,PENDING_HUMAN_REFERENCE
+contract_02,representative_commercial_msa.pdf,Termination Clauses,,,,PENDING_HUMAN_REFERENCE
+contract_02,representative_commercial_msa.pdf,Penalty Clauses,,,,PENDING_HUMAN_REFERENCE
+contract_02,representative_commercial_msa.pdf,Renewal Terms,,,,PENDING_HUMAN_REFERENCE
+contract_02,representative_commercial_msa.pdf,Flagged Risk Clauses,,,,PENDING_HUMAN_REFERENCE
+contract_03,synthetic_dev_msa.pdf,Executive Summary,,,,PENDING_HUMAN_REFERENCE
+contract_03,synthetic_dev_msa.pdf,Party-wise Obligations,,,,PENDING_HUMAN_REFERENCE
+contract_03,synthetic_dev_msa.pdf,Termination Clauses,,,,PENDING_HUMAN_REFERENCE
+contract_03,synthetic_dev_msa.pdf,Penalty Clauses,,,,PENDING_HUMAN_REFERENCE
+contract_03,synthetic_dev_msa.pdf,Renewal Terms,,,,PENDING_HUMAN_REFERENCE
+contract_03,synthetic_dev_msa.pdf,Flagged Risk Clauses,,,,PENDING_HUMAN_REFERENCE
+contract_04,synthetic_heldout_supply.pdf,Executive Summary,,,,PENDING_HUMAN_REFERENCE
+contract_04,synthetic_heldout_supply.pdf,Party-wise Obligations,,,,PENDING_HUMAN_REFERENCE
+contract_04,synthetic_heldout_supply.pdf,Termination Clauses,,,,PENDING_HUMAN_REFERENCE
+contract_04,synthetic_heldout_supply.pdf,Penalty Clauses,,,,PENDING_HUMAN_REFERENCE
+contract_04,synthetic_heldout_supply.pdf,Renewal Terms,,,,PENDING_HUMAN_REFERENCE
+contract_04,synthetic_heldout_supply.pdf,Flagged Risk Clauses,,,,PENDING_HUMAN_REFERENCE

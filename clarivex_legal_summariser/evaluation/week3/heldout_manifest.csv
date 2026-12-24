@@ -1,0 +1,5 @@
+contract_id,filename,document_type,split,pages,empty_pages,extracted_chars,chunks,model,source_pdf_sha256,expected_present_count,expected_absent,has_key_fact_gt,has_reference_summary_for_rouge,elapsed_wall_seconds,runtime_note
+contract_01,common_paper_mutual_nda.pdf,public_real_template,public_validation,3,0,9069,2,llama3.2:3b,9cfc8446367a62c1,5,Penalty Clauses,False,False,1123.42,1123.42s active CPU (no laptop sleep)
+contract_02,representative_commercial_msa.pdf,anonymized_representative,representative_validation,6,0,6422,2,llama3.2:3b,bcc65472ee7d8575,6,None,False,False,10667.15,~1127s active CPU across 17 non-sleep calls (wall includes ~2h39m laptop sleep)
+contract_03,synthetic_dev_msa.pdf,synthetic_fixture,development,4,0,2246,1,llama3.2:3b,e915229cc1610271,5,Penalty Clauses,True,False,398.98,398.98s active CPU
+contract_04,synthetic_heldout_supply.pdf,synthetic_fixture,held_out,4,0,2070,1,llama3.2:3b,aadf0765072e18b1,5,Renewal Terms,True,False,335.35,335.35s active CPU

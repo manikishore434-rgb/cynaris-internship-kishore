@@ -1,0 +1,46 @@
+scope,split,category,metric_name,value,denominator,status,notes
+contract_01,public_validation,clause_presence,precision,0.8333,"TP=5, FP=1",MEASURED,common_paper_mutual_nda.pdf
+contract_01,public_validation,clause_presence,recall,1.0,"TP=5, FN=0",MEASURED,common_paper_mutual_nda.pdf
+contract_01,public_validation,clause_presence,f1_score,0.9091,"TP=5, FP=1, FN=0",MEASURED,common_paper_mutual_nda.pdf
+contract_01,public_validation,source_traceability,citation_coverage_rate,0.1667,1/6,MEASURED,Sections containing >=1 [Page X] tag
+contract_01,public_validation,source_traceability,page_tag_validity_rate,0.8889,8/9,MEASURED_WITH_ERRORS,Malformed=1; OutOfRange=0
+contract_01,public_validation,operational,avg_active_chunk_seconds,561.71,2 chunk(s),MEASURED,1123.42s active CPU (no laptop sleep)
+contract_01,public_validation,operational,ollama_truncated_calls,1,1/18,MEASURED_WITH_LIMITATIONS,Calls hitting num_predict limit or tail truncation
+contract_02,representative_validation,clause_presence,precision,1.0,"TP=6, FP=0",MEASURED,representative_commercial_msa.pdf
+contract_02,representative_validation,clause_presence,recall,1.0,"TP=6, FN=0",MEASURED,representative_commercial_msa.pdf
+contract_02,representative_validation,clause_presence,f1_score,1.0,"TP=6, FP=0, FN=0",MEASURED,representative_commercial_msa.pdf
+contract_02,representative_validation,source_traceability,citation_coverage_rate,0.6667,4/6,MEASURED,Sections containing >=1 [Page X] tag
+contract_02,representative_validation,source_traceability,page_tag_validity_rate,0.6957,16/23,MEASURED_WITH_ERRORS,Malformed=7; OutOfRange=0
+contract_02,representative_validation,operational,avg_active_chunk_seconds,563.5,2 chunk(s),MEASURED,~1127s active CPU across 17 non-sleep calls (wall includes ~2h39m laptop sleep)
+contract_02,representative_validation,operational,ollama_truncated_calls,4,4/18,MEASURED_WITH_LIMITATIONS,Calls hitting num_predict limit or tail truncation
+contract_03,development,clause_presence,precision,0.8333,"TP=5, FP=1",MEASURED,synthetic_dev_msa.pdf
+contract_03,development,clause_presence,recall,1.0,"TP=5, FN=0",MEASURED,synthetic_dev_msa.pdf
+contract_03,development,clause_presence,f1_score,0.9091,"TP=5, FP=1, FN=0",MEASURED,synthetic_dev_msa.pdf
+contract_03,development,source_traceability,citation_coverage_rate,0.8333,5/6,MEASURED,Sections containing >=1 [Page X] tag
+contract_03,development,source_traceability,page_tag_validity_rate,1.0,38/38,MEASURED,Malformed=0; OutOfRange=0
+contract_03,development,operational,avg_active_chunk_seconds,398.98,1 chunk(s),MEASURED,398.98s active CPU
+contract_03,development,operational,ollama_truncated_calls,0,0/6,MEASURED,Calls hitting num_predict limit or tail truncation
+contract_03,development,key_fact_grounding,key_fact_recall,0.9412,16/17,MEASURED_SMALL_SET,Missed: Flagged Risk Clauses: 'unilaterally'
+contract_04,held_out,clause_presence,precision,0.8333,"TP=5, FP=1",MEASURED,synthetic_heldout_supply.pdf
+contract_04,held_out,clause_presence,recall,1.0,"TP=5, FN=0",MEASURED,synthetic_heldout_supply.pdf
+contract_04,held_out,clause_presence,f1_score,0.9091,"TP=5, FP=1, FN=0",MEASURED,synthetic_heldout_supply.pdf
+contract_04,held_out,source_traceability,citation_coverage_rate,0.6667,4/6,MEASURED,Sections containing >=1 [Page X] tag
+contract_04,held_out,source_traceability,page_tag_validity_rate,1.0,18/18,MEASURED,Malformed=0; OutOfRange=0
+contract_04,held_out,operational,avg_active_chunk_seconds,335.35,1 chunk(s),MEASURED,335.35s active CPU
+contract_04,held_out,operational,ollama_truncated_calls,0,0/6,MEASURED,Calls hitting num_predict limit or tail truncation
+contract_04,held_out,key_fact_grounding,key_fact_recall,0.9412,16/17,MEASURED_SMALL_SET,Missed: Flagged Risk Clauses: 'mutually convenient court'
+aggregate_4_docs,all_document_disjoint,clause_presence,precision,0.875,"TP=21, FP=3",MEASURED,1 FP: contract_01 Penalty Clauses misclassified Sections 4 & 6
+aggregate_4_docs,all_document_disjoint,clause_presence,recall,1.0,"TP=21, FN=0",MEASURED,All present categories across 4 docs returned non-absent text
+aggregate_4_docs,all_document_disjoint,clause_presence,f1_score,0.9333,"TP=21, FP=3, FN=0",MEASURED,Strict exact-string absent-format F1 (penalises prose around 'Not Found')
+aggregate_4_docs,all_document_disjoint,clause_presence_semantic,precision_recall_f1,0.9545/1.0/0.9767,"TP=21, FP=1, TN=2, FN=0",MEASURED,Semantic review confirms contract_03/04 correctly reported absent clauses; contract_01 Penalty is true FP
+aggregate_4_docs,all_document_disjoint,operational,output_completeness_rate,1.0,28/28,MEASURED,All 6 section .md files + complete_summary.json written per contract
+aggregate_4_docs,all_document_disjoint,operational,six_section_generation_success_rate,1.0,24/24,MEASURED,All 6 section headers populated across all 4 executed contracts
+aggregate_4_docs,all_document_disjoint,operational,document_extraction_success_rate,1.0,4/4,MEASURED,Digital PDFs extracted cleanly via PyMuPDF (0 empty pages)
+aggregate_4_docs,all_document_disjoint,operational,ollama_http_success_rate,1.0,48/48,MEASURED,Offline localhost HTTP 200 responses from llama3.2:3b
+aggregate_4_docs,all_document_disjoint,operational,truncation_rate,0.1042,5/48,MEASURED_WITH_LIMITATIONS,1 call in contract_01 (num_predict=640) + 4 tails in contract_02 (num_predict=384)
+aggregate_4_docs,all_document_disjoint,source_traceability,citation_coverage_rate,0.5833,14/24,MEASURED_WITH_GAPS,contract_01 Sections 1-5 and contract_02 Sections 1-2 lacked inline [Page X] tags
+aggregate_4_docs,all_document_disjoint,source_traceability,page_tag_validity_rate,0.9091,80/88,MEASURED_WITH_ERRORS,Counts valid integer [Page X] in 1..page_count (does not catch semantic off-by-one)
+aggregate_4_docs,all_document_disjoint,operational,avg_active_chunk_seconds,497.46,6 chunks,MEASURED,CPU inference on llama3.2:3b Q4_K_M excluding laptop sleep
+aggregate_4_docs,all_document_disjoint,semantic_prose,rouge_1_rouge_2_rouge_l,NOT_EVALUATED,N/A,NOT_EVALUATED_NO_REFERENCE,No independent human-written prose reference summaries exist
+clarivex_client,real_client_pending,acceptance,real_client_contracts_tested,NOT_EVALUATED,0/5,BLOCKED_PENDING_CLIENT_DATA,5 sample contracts (50-100p) not yet delivered by Clarivex
+clarivex_client,real_client_pending,acceptance,two_lawyer_average_rating,NOT_EVALUATED,target >= 4.0/5.0,BLOCKED_PENDING_LAWYERS,Scheduled for Week 5 pending lawyer rubric and client contracts

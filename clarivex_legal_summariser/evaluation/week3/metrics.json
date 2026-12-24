@@ -1,0 +1,672 @@
+{
+  "generated_utc": "2026-12-24T01:32:38.281894+00:00",
+  "model": "llama3.2:3b",
+  "inference_mode": "offline_local_ollama",
+  "aggregate": {
+    "contracts_evaluated": 4,
+    "tp": 21,
+    "fp": 3,
+    "tn": 0,
+    "fn": 0,
+    "precision": 0.875,
+    "recall": 1.0,
+    "f1_score": 0.9333,
+    "sem_tp": 21,
+    "sem_fp": 1,
+    "sem_tn": 2,
+    "sem_fn": 0,
+    "sem_precision": 0.9545,
+    "sem_recall": 1.0,
+    "sem_f1_score": 0.9767,
+    "dev_facts_matched": 16,
+    "dev_facts_total": 17,
+    "dev_fact_recall": 0.9412,
+    "heldout_facts_matched": 16,
+    "heldout_facts_total": 17,
+    "heldout_fact_recall": 0.9412,
+    "output_completeness_rate": 1.0,
+    "six_section_success_rate": 1.0,
+    "extraction_success_rate": 1.0,
+    "http_calls": 48,
+    "http_success": 48,
+    "http_success_rate": 1.0,
+    "truncated_calls": 5,
+    "truncation_rate": 0.1042,
+    "sections_with_citation": 14,
+    "citation_coverage_rate": 0.5833,
+    "total_page_tags": 88,
+    "valid_page_tags": 80,
+    "page_tag_validity_rate": 0.9091,
+    "avg_active_chunk_seconds": 497.46
+  },
+  "contracts": [
+    {
+      "contract_id": "contract_01",
+      "filename": "common_paper_mutual_nda.pdf",
+      "document_type": "public_real_template",
+      "split": "public_validation",
+      "page_count": 3,
+      "chunk_count": 2,
+      "runtime_note": "1123.42s active CPU (no laptop sleep)",
+      "ollama_truncated_calls": 1,
+      "clause_presence": {
+        "tp": 5,
+        "fp": 1,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1_score": 0.9091,
+        "per_category": {
+          "Executive Summary": "TP",
+          "Party-wise Obligations": "TP",
+          "Termination Clauses": "TP",
+          "Penalty Clauses": "FP",
+          "Renewal Terms": "TP",
+          "Flagged Risk Clauses": "TP"
+        }
+      },
+      "citation_audit": {
+        "total_page_tags": 9,
+        "valid_page_tags": 8,
+        "malformed_tags": [
+          "Flagged Risk Clauses: [Page X]"
+        ],
+        "out_of_range_tags": [],
+        "sections_with_citation": 1,
+        "citation_coverage_rate": 0.1667,
+        "page_tag_validity_rate": 0.8889
+      },
+      "key_facts": null,
+      "manual_audit_notes": "Penalty Clauses false positive (misclassified Sections 4 & 6 as penalties; true result is absent). Call #18 (Flagged Risk Clauses consolidation) truncated at num_predict=640. Sections 1-5 lacked inline [Page X] tags; complete tags in Section 6 matched PDF map."
+    },
+    {
+      "contract_id": "contract_02",
+      "filename": "representative_commercial_msa.pdf",
+      "document_type": "anonymized_representative",
+      "split": "representative_validation",
+      "page_count": 6,
+      "chunk_count": 2,
+      "runtime_note": "~1127s active CPU across 17 non-sleep calls (wall includes ~2h39m laptop sleep)",
+      "ollama_truncated_calls": 4,
+      "clause_presence": {
+        "tp": 6,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "per_category": {
+          "Executive Summary": "TP",
+          "Party-wise Obligations": "TP",
+          "Termination Clauses": "TP",
+          "Penalty Clauses": "TP",
+          "Renewal Terms": "TP",
+          "Flagged Risk Clauses": "TP"
+        }
+      },
+      "citation_audit": {
+        "total_page_tags": 23,
+        "valid_page_tags": 16,
+        "malformed_tags": [
+          "Termination Clauses: [Page 7.1]",
+          "Termination Clauses: [Page 7.2]",
+          "Termination Clauses: [Page 7.3]",
+          "Termination Clauses: [Page 7.4]",
+          "Termination Clauses: [Page 6.2]",
+          "Termination Clauses: [Page 7.3]",
+          "Termination Clauses: [Page 7.7]"
+        ],
+        "out_of_range_tags": [],
+        "sections_with_citation": 4,
+        "citation_coverage_rate": 0.6667,
+        "page_tag_validity_rate": 0.6957
+      },
+      "key_facts": null,
+      "manual_audit_notes": "num_predict=384 truncated 4 section tails (Exec Summary, Obligations, Termination, Flagged Risks). Termination placed clause numbers inside [Page 7.1]-[Page 7.4] and non-existent [Page 7.7]. Penalty and Renewal appended contradictory trailing Not Found blocks after valid items."
+    },
+    {
+      "contract_id": "contract_03",
+      "filename": "synthetic_dev_msa.pdf",
+      "document_type": "synthetic_fixture",
+      "split": "development",
+      "page_count": 4,
+      "chunk_count": 1,
+      "runtime_note": "398.98s active CPU",
+      "ollama_truncated_calls": 0,
+      "clause_presence": {
+        "tp": 5,
+        "fp": 1,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1_score": 0.9091,
+        "per_category": {
+          "Executive Summary": "TP",
+          "Party-wise Obligations": "TP",
+          "Termination Clauses": "TP",
+          "Penalty Clauses": "FP",
+          "Renewal Terms": "TP",
+          "Flagged Risk Clauses": "TP"
+        }
+      },
+      "citation_audit": {
+        "total_page_tags": 38,
+        "valid_page_tags": 38,
+        "malformed_tags": [],
+        "out_of_range_tags": [],
+        "sections_with_citation": 5,
+        "citation_coverage_rate": 0.8333,
+        "page_tag_validity_rate": 1.0
+      },
+      "key_facts": {
+        "facts_matched": 16,
+        "facts_total": 17,
+        "key_fact_recall": 0.9412,
+        "missed_facts": [
+          "Flagged Risk Clauses: 'unilaterally'"
+        ]
+      },
+      "manual_audit_notes": "Absent Penalty Clauses correctly detected. Known model errors: Risk #8 misattributed Vendor SLA to Client 2.2; Risk #10 contradicted the 45-day non-renewal notice."
+    },
+    {
+      "contract_id": "contract_04",
+      "filename": "synthetic_heldout_supply.pdf",
+      "document_type": "synthetic_fixture",
+      "split": "held_out",
+      "page_count": 4,
+      "chunk_count": 1,
+      "runtime_note": "335.35s active CPU",
+      "ollama_truncated_calls": 0,
+      "clause_presence": {
+        "tp": 5,
+        "fp": 1,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1_score": 0.9091,
+        "per_category": {
+          "Executive Summary": "TP",
+          "Party-wise Obligations": "TP",
+          "Termination Clauses": "TP",
+          "Penalty Clauses": "TP",
+          "Renewal Terms": "FP",
+          "Flagged Risk Clauses": "TP"
+        }
+      },
+      "citation_audit": {
+        "total_page_tags": 18,
+        "valid_page_tags": 18,
+        "malformed_tags": [],
+        "out_of_range_tags": [],
+        "sections_with_citation": 4,
+        "citation_coverage_rate": 0.6667,
+        "page_tag_validity_rate": 1.0
+      },
+      "key_facts": {
+        "facts_matched": 16,
+        "facts_total": 17,
+        "key_fact_recall": 0.9412,
+        "missed_facts": [
+          "Flagged Risk Clauses: 'mutually convenient court'"
+        ]
+      },
+      "manual_audit_notes": "Absent Renewal Terms correctly detected. Known citation error: Penalty Clauses cited [Page 4] instead of [Page 3] (off-by-one)."
+    }
+  ],
+  "rows": [
+    {
+      "scope": "contract_01",
+      "split": "public_validation",
+      "category": "clause_presence",
+      "metric_name": "precision",
+      "value": 0.8333,
+      "denominator": "TP=5, FP=1",
+      "status": "MEASURED",
+      "notes": "common_paper_mutual_nda.pdf"
+    },
+    {
+      "scope": "contract_01",
+      "split": "public_validation",
+      "category": "clause_presence",
+      "metric_name": "recall",
+      "value": 1.0,
+      "denominator": "TP=5, FN=0",
+      "status": "MEASURED",
+      "notes": "common_paper_mutual_nda.pdf"
+    },
+    {
+      "scope": "contract_01",
+      "split": "public_validation",
+      "category": "clause_presence",
+      "metric_name": "f1_score",
+      "value": 0.9091,
+      "denominator": "TP=5, FP=1, FN=0",
+      "status": "MEASURED",
+      "notes": "common_paper_mutual_nda.pdf"
+    },
+    {
+      "scope": "contract_01",
+      "split": "public_validation",
+      "category": "source_traceability",
+      "metric_name": "citation_coverage_rate",
+      "value": 0.1667,
+      "denominator": "1/6",
+      "status": "MEASURED",
+      "notes": "Sections containing >=1 [Page X] tag"
+    },
+    {
+      "scope": "contract_01",
+      "split": "public_validation",
+      "category": "source_traceability",
+      "metric_name": "page_tag_validity_rate",
+      "value": 0.8889,
+      "denominator": "8/9",
+      "status": "MEASURED_WITH_ERRORS",
+      "notes": "Malformed=1; OutOfRange=0"
+    },
+    {
+      "scope": "contract_01",
+      "split": "public_validation",
+      "category": "operational",
+      "metric_name": "avg_active_chunk_seconds",
+      "value": 561.71,
+      "denominator": "2 chunk(s)",
+      "status": "MEASURED",
+      "notes": "1123.42s active CPU (no laptop sleep)"
+    },
+    {
+      "scope": "contract_01",
+      "split": "public_validation",
+      "category": "operational",
+      "metric_name": "ollama_truncated_calls",
+      "value": 1,
+      "denominator": "1/18",
+      "status": "MEASURED_WITH_LIMITATIONS",
+      "notes": "Calls hitting num_predict limit or tail truncation"
+    },
+    {
+      "scope": "contract_02",
+      "split": "representative_validation",
+      "category": "clause_presence",
+      "metric_name": "precision",
+      "value": 1.0,
+      "denominator": "TP=6, FP=0",
+      "status": "MEASURED",
+      "notes": "representative_commercial_msa.pdf"
+    },
+    {
+      "scope": "contract_02",
+      "split": "representative_validation",
+      "category": "clause_presence",
+      "metric_name": "recall",
+      "value": 1.0,
+      "denominator": "TP=6, FN=0",
+      "status": "MEASURED",
+      "notes": "representative_commercial_msa.pdf"
+    },
+    {
+      "scope": "contract_02",
+      "split": "representative_validation",
+      "category": "clause_presence",
+      "metric_name": "f1_score",
+      "value": 1.0,
+      "denominator": "TP=6, FP=0, FN=0",
+      "status": "MEASURED",
+      "notes": "representative_commercial_msa.pdf"
+    },
+    {
+      "scope": "contract_02",
+      "split": "representative_validation",
+      "category": "source_traceability",
+      "metric_name": "citation_coverage_rate",
+      "value": 0.6667,
+      "denominator": "4/6",
+      "status": "MEASURED",
+      "notes": "Sections containing >=1 [Page X] tag"
+    },
+    {
+      "scope": "contract_02",
+      "split": "representative_validation",
+      "category": "source_traceability",
+      "metric_name": "page_tag_validity_rate",
+      "value": 0.6957,
+      "denominator": "16/23",
+      "status": "MEASURED_WITH_ERRORS",
+      "notes": "Malformed=7; OutOfRange=0"
+    },
+    {
+      "scope": "contract_02",
+      "split": "representative_validation",
+      "category": "operational",
+      "metric_name": "avg_active_chunk_seconds",
+      "value": 563.5,
+      "denominator": "2 chunk(s)",
+      "status": "MEASURED",
+      "notes": "~1127s active CPU across 17 non-sleep calls (wall includes ~2h39m laptop sleep)"
+    },
+    {
+      "scope": "contract_02",
+      "split": "representative_validation",
+      "category": "operational",
+      "metric_name": "ollama_truncated_calls",
+      "value": 4,
+      "denominator": "4/18",
+      "status": "MEASURED_WITH_LIMITATIONS",
+      "notes": "Calls hitting num_predict limit or tail truncation"
+    },
+    {
+      "scope": "contract_03",
+      "split": "development",
+      "category": "clause_presence",
+      "metric_name": "precision",
+      "value": 0.8333,
+      "denominator": "TP=5, FP=1",
+      "status": "MEASURED",
+      "notes": "synthetic_dev_msa.pdf"
+    },
+    {
+      "scope": "contract_03",
+      "split": "development",
+      "category": "clause_presence",
+      "metric_name": "recall",
+      "value": 1.0,
+      "denominator": "TP=5, FN=0",
+      "status": "MEASURED",
+      "notes": "synthetic_dev_msa.pdf"
+    },
+    {
+      "scope": "contract_03",
+      "split": "development",
+      "category": "clause_presence",
+      "metric_name": "f1_score",
+      "value": 0.9091,
+      "denominator": "TP=5, FP=1, FN=0",
+      "status": "MEASURED",
+      "notes": "synthetic_dev_msa.pdf"
+    },
+    {
+      "scope": "contract_03",
+      "split": "development",
+      "category": "source_traceability",
+      "metric_name": "citation_coverage_rate",
+      "value": 0.8333,
+      "denominator": "5/6",
+      "status": "MEASURED",
+      "notes": "Sections containing >=1 [Page X] tag"
+    },
+    {
+      "scope": "contract_03",
+      "split": "development",
+      "category": "source_traceability",
+      "metric_name": "page_tag_validity_rate",
+      "value": 1.0,
+      "denominator": "38/38",
+      "status": "MEASURED",
+      "notes": "Malformed=0; OutOfRange=0"
+    },
+    {
+      "scope": "contract_03",
+      "split": "development",
+      "category": "operational",
+      "metric_name": "avg_active_chunk_seconds",
+      "value": 398.98,
+      "denominator": "1 chunk(s)",
+      "status": "MEASURED",
+      "notes": "398.98s active CPU"
+    },
+    {
+      "scope": "contract_03",
+      "split": "development",
+      "category": "operational",
+      "metric_name": "ollama_truncated_calls",
+      "value": 0,
+      "denominator": "0/6",
+      "status": "MEASURED",
+      "notes": "Calls hitting num_predict limit or tail truncation"
+    },
+    {
+      "scope": "contract_03",
+      "split": "development",
+      "category": "key_fact_grounding",
+      "metric_name": "key_fact_recall",
+      "value": 0.9412,
+      "denominator": "16/17",
+      "status": "MEASURED_SMALL_SET",
+      "notes": "Missed: Flagged Risk Clauses: 'unilaterally'"
+    },
+    {
+      "scope": "contract_04",
+      "split": "held_out",
+      "category": "clause_presence",
+      "metric_name": "precision",
+      "value": 0.8333,
+      "denominator": "TP=5, FP=1",
+      "status": "MEASURED",
+      "notes": "synthetic_heldout_supply.pdf"
+    },
+    {
+      "scope": "contract_04",
+      "split": "held_out",
+      "category": "clause_presence",
+      "metric_name": "recall",
+      "value": 1.0,
+      "denominator": "TP=5, FN=0",
+      "status": "MEASURED",
+      "notes": "synthetic_heldout_supply.pdf"
+    },
+    {
+      "scope": "contract_04",
+      "split": "held_out",
+      "category": "clause_presence",
+      "metric_name": "f1_score",
+      "value": 0.9091,
+      "denominator": "TP=5, FP=1, FN=0",
+      "status": "MEASURED",
+      "notes": "synthetic_heldout_supply.pdf"
+    },
+    {
+      "scope": "contract_04",
+      "split": "held_out",
+      "category": "source_traceability",
+      "metric_name": "citation_coverage_rate",
+      "value": 0.6667,
+      "denominator": "4/6",
+      "status": "MEASURED",
+      "notes": "Sections containing >=1 [Page X] tag"
+    },
+    {
+      "scope": "contract_04",
+      "split": "held_out",
+      "category": "source_traceability",
+      "metric_name": "page_tag_validity_rate",
+      "value": 1.0,
+      "denominator": "18/18",
+      "status": "MEASURED",
+      "notes": "Malformed=0; OutOfRange=0"
+    },
+    {
+      "scope": "contract_04",
+      "split": "held_out",
+      "category": "operational",
+      "metric_name": "avg_active_chunk_seconds",
+      "value": 335.35,
+      "denominator": "1 chunk(s)",
+      "status": "MEASURED",
+      "notes": "335.35s active CPU"
+    },
+    {
+      "scope": "contract_04",
+      "split": "held_out",
+      "category": "operational",
+      "metric_name": "ollama_truncated_calls",
+      "value": 0,
+      "denominator": "0/6",
+      "status": "MEASURED",
+      "notes": "Calls hitting num_predict limit or tail truncation"
+    },
+    {
+      "scope": "contract_04",
+      "split": "held_out",
+      "category": "key_fact_grounding",
+      "metric_name": "key_fact_recall",
+      "value": 0.9412,
+      "denominator": "16/17",
+      "status": "MEASURED_SMALL_SET",
+      "notes": "Missed: Flagged Risk Clauses: 'mutually convenient court'"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "clause_presence",
+      "metric_name": "precision",
+      "value": 0.875,
+      "denominator": "TP=21, FP=3",
+      "status": "MEASURED",
+      "notes": "1 FP: contract_01 Penalty Clauses misclassified Sections 4 & 6"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "clause_presence",
+      "metric_name": "recall",
+      "value": 1.0,
+      "denominator": "TP=21, FN=0",
+      "status": "MEASURED",
+      "notes": "All present categories across 4 docs returned non-absent text"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "clause_presence",
+      "metric_name": "f1_score",
+      "value": 0.9333,
+      "denominator": "TP=21, FP=3, FN=0",
+      "status": "MEASURED",
+      "notes": "Strict exact-string absent-format F1 (penalises prose around 'Not Found')"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "clause_presence_semantic",
+      "metric_name": "precision_recall_f1",
+      "value": "0.9545/1.0/0.9767",
+      "denominator": "TP=21, FP=1, TN=2, FN=0",
+      "status": "MEASURED",
+      "notes": "Semantic review confirms contract_03/04 correctly reported absent clauses; contract_01 Penalty is true FP"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "operational",
+      "metric_name": "output_completeness_rate",
+      "value": 1.0,
+      "denominator": "28/28",
+      "status": "MEASURED",
+      "notes": "All 6 section .md files + complete_summary.json written per contract"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "operational",
+      "metric_name": "six_section_generation_success_rate",
+      "value": 1.0,
+      "denominator": "24/24",
+      "status": "MEASURED",
+      "notes": "All 6 section headers populated across all 4 executed contracts"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "operational",
+      "metric_name": "document_extraction_success_rate",
+      "value": 1.0,
+      "denominator": "4/4",
+      "status": "MEASURED",
+      "notes": "Digital PDFs extracted cleanly via PyMuPDF (0 empty pages)"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "operational",
+      "metric_name": "ollama_http_success_rate",
+      "value": 1.0,
+      "denominator": "48/48",
+      "status": "MEASURED",
+      "notes": "Offline localhost HTTP 200 responses from llama3.2:3b"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "operational",
+      "metric_name": "truncation_rate",
+      "value": 0.1042,
+      "denominator": "5/48",
+      "status": "MEASURED_WITH_LIMITATIONS",
+      "notes": "1 call in contract_01 (num_predict=640) + 4 tails in contract_02 (num_predict=384)"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "source_traceability",
+      "metric_name": "citation_coverage_rate",
+      "value": 0.5833,
+      "denominator": "14/24",
+      "status": "MEASURED_WITH_GAPS",
+      "notes": "contract_01 Sections 1-5 and contract_02 Sections 1-2 lacked inline [Page X] tags"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "source_traceability",
+      "metric_name": "page_tag_validity_rate",
+      "value": 0.9091,
+      "denominator": "80/88",
+      "status": "MEASURED_WITH_ERRORS",
+      "notes": "Counts valid integer [Page X] in 1..page_count (does not catch semantic off-by-one)"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "operational",
+      "metric_name": "avg_active_chunk_seconds",
+      "value": 497.46,
+      "denominator": "6 chunks",
+      "status": "MEASURED",
+      "notes": "CPU inference on llama3.2:3b Q4_K_M excluding laptop sleep"
+    },
+    {
+      "scope": "aggregate_4_docs",
+      "split": "all_document_disjoint",
+      "category": "semantic_prose",
+      "metric_name": "rouge_1_rouge_2_rouge_l",
+      "value": "NOT_EVALUATED",
+      "denominator": "N/A",
+      "status": "NOT_EVALUATED_NO_REFERENCE",
+      "notes": "No independent human-written prose reference summaries exist"
+    },
+    {
+      "scope": "clarivex_client",
+      "split": "real_client_pending",
+      "category": "acceptance",
+      "metric_name": "real_client_contracts_tested",
+      "value": "NOT_EVALUATED",
+      "denominator": "0/5",
+      "status": "BLOCKED_PENDING_CLIENT_DATA",
+      "notes": "5 sample contracts (50-100p) not yet delivered by Clarivex"
+    },
+    {
+      "scope": "clarivex_client",
+      "split": "real_client_pending",
+      "category": "acceptance",
+      "metric_name": "two_lawyer_average_rating",
+      "value": "NOT_EVALUATED",
+      "denominator": "target >= 4.0/5.0",
+      "status": "BLOCKED_PENDING_LAWYERS",
+      "notes": "Scheduled for Week 5 pending lawyer rubric and client contracts"
+    }
+  ]
+}
