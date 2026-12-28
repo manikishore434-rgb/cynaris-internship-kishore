@@ -1,0 +1,6 @@
+contract_id,title,split,sections,chars,expected_clause_count,sha256_16
+p52_contract_1.md,Software services agreement (fictional sample),development,12,1882,6,56dad924bbdbcd53
+p52_contract_2.md,Office lease agreement (fictional sample),development,12,1870,6,33f2cce0b7e3e4a7
+p52_contract_3.md,Distribution agreement (fictional sample),development,12,1871,6,971e2900798b8870
+p52_contract_4.md,Consulting agreement (fictional sample),development,12,1869,6,997ad0c75c7acf4b
+p52_contract_5.md,Equipment supply agreement (fictional sample),held_out,12,1878,6,630e93847985d0ca

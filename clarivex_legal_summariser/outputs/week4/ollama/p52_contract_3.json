@@ -1,0 +1,162 @@
+{
+  "contract_id": "p52_contract_3.md",
+  "split": "development",
+  "method": "ollama_llama3.2:3b",
+  "model": "llama3.2:3b",
+  "elapsed_seconds": 157.84,
+  "duplicates_removed": 0,
+  "rejected_ungrounded": 1,
+  "extraction_status": {
+    "obligations_provider": "found",
+    "obligations_client": "found",
+    "termination": "found",
+    "penalty": "found",
+    "renewal": "invalid_json",
+    "risk_flag": "found"
+  },
+  "call_log": [
+    {
+      "category": "obligations_provider",
+      "elapsed_seconds": 18.32,
+      "status": "ok",
+      "truncated": false,
+      "done_reason": "stop",
+      "found_count": 1
+    },
+    {
+      "category": "obligations_client",
+      "elapsed_seconds": 22.05,
+      "status": "ok",
+      "truncated": false,
+      "done_reason": "stop",
+      "found_count": 2
+    },
+    {
+      "category": "termination",
+      "elapsed_seconds": 30.6,
+      "status": "ok",
+      "truncated": false,
+      "done_reason": "stop",
+      "found_count": 3
+    },
+    {
+      "category": "penalty",
+      "elapsed_seconds": 23.03,
+      "status": "ok",
+      "truncated": false,
+      "done_reason": "stop",
+      "found_count": 1
+    },
+    {
+      "category": "renewal",
+      "elapsed_seconds": 46.31,
+      "status": "invalid_json",
+      "truncated": false,
+      "done_reason": "stop",
+      "raw_preview": "{\"clauses\": [{\"source_section\": \"## 10. Renewal\", \"text\": \"The term is 36 months and renews automatically for 12 months unless either party objects 60 days befo"
+    },
+    {
+      "category": "risk_flag",
+      "elapsed_seconds": 17.5,
+      "status": "ok",
+      "truncated": false,
+      "done_reason": "stop",
+      "found_count": 1
+    }
+  ],
+  "extractions": {
+    "obligations_provider": [
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "obligations_provider",
+        "text": "Provider Beta3 LLP shall deliver the distribution scope in Schedule A, assign qualified staff and report progress monthly.",
+        "source_section": "## 2. Obligations",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 2. Obligations",
+        "extraction_status": "found",
+        "confidence": 0.0
+      }
+    ],
+    "obligations_client": [
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "obligations_client",
+        "text": "Client Alpha3 Pvt Ltd shall give timely access and pay undisputed invoices within 45 days.",
+        "source_section": "## 4. Obligations",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 4. Obligations",
+        "extraction_status": "found",
+        "confidence": null
+      },
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "obligations_client",
+        "text": "Client Alpha3 Pvt Ltd shall pay undisputed invoices within 45 days.",
+        "source_section": "## 4. Obligations",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 4. Obligations",
+        "extraction_status": "found",
+        "confidence": null
+      }
+    ],
+    "termination": [
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "termination",
+        "text": "Either party may terminate by giving 60 days written notice, or immediately for material breach not cured in 15 days.",
+        "source_section": "6. Termination",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 6. Termination",
+        "extraction_status": "found",
+        "confidence": null
+      },
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "termination",
+        "text": "or immediately for material breach not cured in 15 days.",
+        "source_section": "6. Termination",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 6. Termination",
+        "extraction_status": "found",
+        "confidence": null
+      },
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "termination",
+        "text": "material breach not cured in 15 days.",
+        "source_section": "6. Termination",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 6. Termination",
+        "extraction_status": "found",
+        "confidence": null
+      }
+    ],
+    "penalty": [
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "penalty",
+        "text": "liquidated damages of 1% of the monthly fee per week, capped at 10% of annual value.",
+        "source_section": "8. Penalty",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 8. Penalty",
+        "extraction_status": "found",
+        "confidence": 0.0
+      }
+    ],
+    "renewal": [],
+    "risk_flag": [
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "risk_flag",
+        "text": "The liability of Beta3 LLP is capped at 1 month(s) of fees, while the liability of Alpha3 Pvt Ltd is unlimited.",
+        "source_section": "12. Limitation of liability",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 12. Limitation of liability",
+        "extraction_status": "found",
+        "confidence": null,
+        "why_flagged": "Unbalanced obligations: Beta3 LLP has limited liability, while Alpha3 Pvt Ltd has unlimited liability.",
+        "review_notice": "Automated extraction flag \u2014 requires professional legal review."
+      }
+    ]
+  }
+}

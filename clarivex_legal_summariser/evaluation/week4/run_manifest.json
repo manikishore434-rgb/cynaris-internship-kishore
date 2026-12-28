@@ -1,0 +1,15 @@
+{
+  "run_started_utc": "2026-12-28T02:47:11.560490+00:00",
+  "elapsed_total_seconds": 759.65,
+  "held_out_contract": "p52_contract_5.md",
+  "baseline_contracts": 5,
+  "ollama_contracts": 5,
+  "ollama_model": "llama3.2:3b",
+  "ollama_status": "MEASURED_WITH_JSON_ERRORS",
+  "ollama_note": "Live local llama3.2:3b (5/5 renewal calls returned invalid_json; 7 ungrounded items rejected; 0 cloud calls)",
+  "answer_key_valid": true,
+  "answer_key_rows": 30,
+  "total_ungrounded_rejected": 7,
+  "total_invalid_json_calls": 5,
+  "rescored_with_trailing_period_fix": true
+}

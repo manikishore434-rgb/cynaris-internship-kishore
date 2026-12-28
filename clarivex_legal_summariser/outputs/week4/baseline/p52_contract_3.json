@@ -1,0 +1,132 @@
+{
+  "contract_id": "p52_contract_3.md",
+  "split": "development",
+  "method": "baseline_hybrid_rules",
+  "model": "python_rule_keyword_hybrid_v1",
+  "elapsed_seconds": 0.0008,
+  "duplicates_removed": 0,
+  "extraction_status": {
+    "obligations_provider": "found",
+    "obligations_client": "found",
+    "termination": "found",
+    "penalty": "found",
+    "renewal": "found",
+    "risk_flag": "found"
+  },
+  "extractions": {
+    "obligations_provider": [
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "obligations_provider",
+        "text": "Beta3 LLP shall deliver the distribution scope in Schedule A, assign qualified staff and report progress monthly.",
+        "source_section": "2. Obligations Provider",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 2. Obligations Provider",
+        "extraction_status": "found",
+        "confidence": 1.0,
+        "matched_features": [
+          "heading:obligations provider",
+          "phrase:shall deliver",
+          "phrase:assign qualified staff",
+          "phrase:report progress",
+          "phrase:schedule a"
+        ]
+      }
+    ],
+    "obligations_client": [
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "obligations_client",
+        "text": "Alpha3 Pvt Ltd shall give timely access and pay undisputed invoices within 45 days.",
+        "source_section": "4. Obligations Client",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 4. Obligations Client",
+        "extraction_status": "found",
+        "confidence": 1.0,
+        "matched_features": [
+          "heading:obligations client",
+          "phrase:timely access",
+          "phrase:pay undisputed invoices",
+          "phrase:shall give timely"
+        ]
+      }
+    ],
+    "termination": [
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "termination",
+        "text": "Either party may terminate by giving 60 days written notice, or immediately for material breach not cured in 15 days.",
+        "source_section": "6. Termination",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 6. Termination",
+        "extraction_status": "found",
+        "confidence": 1.0,
+        "matched_features": [
+          "heading:termination",
+          "phrase:may terminate",
+          "phrase:written notice",
+          "phrase:material breach",
+          "phrase:cured in"
+        ]
+      }
+    ],
+    "penalty": [
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "penalty",
+        "text": "Delay attracts liquidated damages of 1% of the monthly fee per week, capped at 10% of annual value.",
+        "source_section": "8. Penalty",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 8. Penalty",
+        "extraction_status": "found",
+        "confidence": 1.0,
+        "matched_features": [
+          "heading:penalty",
+          "phrase:liquidated damages",
+          "phrase:delay attracts",
+          "phrase:capped at",
+          "phrase:per week"
+        ]
+      }
+    ],
+    "renewal": [
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "renewal",
+        "text": "The term is 36 months and renews automatically for 12 months unless either party objects 60 days before expiry.",
+        "source_section": "10. Renewal",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 10. Renewal",
+        "extraction_status": "found",
+        "confidence": 1.0,
+        "matched_features": [
+          "heading:renewal",
+          "phrase:renews automatically",
+          "phrase:before expiry",
+          "phrase:term is",
+          "phrase:unless either party objects"
+        ]
+      }
+    ],
+    "risk_flag": [
+      {
+        "contract_id": "p52_contract_3.md",
+        "category": "risk_flag",
+        "text": "The liability of Beta3 LLP is capped at 1 month(s) of fees, while the liability of Alpha3 Pvt Ltd is unlimited.",
+        "source_section": "12. Limitation of liability",
+        "page_number": null,
+        "source_reference": "p52_contract_3.md :: ## 12. Limitation of liability",
+        "extraction_status": "found",
+        "confidence": 1.0,
+        "matched_features": [
+          "heading:limitation of liability",
+          "heading:liability",
+          "phrase:unlimited",
+          "phrase:capped at"
+        ],
+        "why_flagged": "Asymmetric liability: one party is capped while the other is unlimited.",
+        "review_notice": "Automated extraction flag \u2014 requires professional legal review."
+      }
+    ]
+  }
+}
