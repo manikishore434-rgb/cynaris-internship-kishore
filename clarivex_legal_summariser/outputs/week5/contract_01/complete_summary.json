@@ -1,0 +1,71 @@
+{
+  "contract_id": "contract_01",
+  "filename": "common_paper_mutual_nda.pdf",
+  "title": "Common Paper Mutual Non-Disclosure Agreement (Cover Page + Standard Terms)",
+  "document_type": "public_real_template",
+  "split": "public_validation",
+  "license_and_provenance": "CC BY 4.0 (https://github.com/CommonPaper/Mutual-NDA; Cover Page v1.0, Standard Terms footer v1.1)",
+  "model": "llama3.2:3b",
+  "inference_mode": "offline_local_ollama_http_127_0_0_1_11434",
+  "source_pdf_sha256": "9cfc8446367a62c11cb2a222c75ec443ecd0d2de089ea421cffaa7af6c78058b",
+  "raw_report_path": "evaluation/revision_evidence/actual_ollama_outputs/common_paper_mnda_raw.md",
+  "raw_report_sha256": "e80755ddd7e02635f5653897326e88464391fa64ff5a545730860111dfd8ed7c",
+  "page_count": 3,
+  "empty_pages": [],
+  "extracted_chars": 9069,
+  "chunk_count": 2,
+  "elapsed_wall_seconds": 1123.42,
+  "runtime_note": "1123.42s active CPU (no laptop sleep)",
+  "ollama_http_calls": 18,
+  "ollama_http_success": 18,
+  "ollama_truncated_calls": 1,
+  "expected_present_categories": [
+    "Executive Summary",
+    "Party-wise Obligations",
+    "Termination Clauses",
+    "Renewal Terms",
+    "Flagged Risk Clauses"
+  ],
+  "expected_absent_categories": [
+    "Penalty Clauses"
+  ],
+  "clause_presence_metrics": {
+    "tp": 5,
+    "fp": 1,
+    "tn": 0,
+    "fn": 0,
+    "precision": 0.8333,
+    "recall": 1.0,
+    "f1_score": 0.9091,
+    "per_category": {
+      "Executive Summary": "TP",
+      "Party-wise Obligations": "TP",
+      "Termination Clauses": "TP",
+      "Penalty Clauses": "FP",
+      "Renewal Terms": "TP",
+      "Flagged Risk Clauses": "TP"
+    }
+  },
+  "key_fact_metrics": null,
+  "citation_audit": {
+    "total_page_tags": 9,
+    "valid_page_tags": 8,
+    "malformed_tags": [
+      "Flagged Risk Clauses: [Page X]"
+    ],
+    "out_of_range_tags": [],
+    "sections_with_citation": 1,
+    "citation_coverage_rate": 0.1667,
+    "page_tag_validity_rate": 0.8889
+  },
+  "manual_audit_notes": "Penalty Clauses false positive (misclassified Sections 4 & 6 as penalties; true result is absent). Call #18 (Flagged Risk Clauses consolidation) truncated at num_predict=640. Sections 1-5 lacked inline [Page X] tags; complete tags in Section 6 matched PDF map.",
+  "sections": {
+    "Executive Summary": "### Executive Summary\n\n1. Purpose: The purpose of this Mutual Non-Disclosure Agreement (MNDA) is to allow each party to disclose or make available information in connection with the purpose, which is to evaluate whether to enter into a business relationship with the other party.\n\n2. Parties Involved:\n- Party 1: Not specified\n- Party 2: Not specified\n- The agreement is free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), indicating that the contract is open-source and does not specify the parties involved.\n\n3. Important Dates:\n- Effective Date: Today's date\n- MNDA Term: Expires 1 year(s) from Effective Date\n- Signing Date: Not specified\n- Start Date: Not specified\n- End Date: Not specified\n\n4. Main Commercial Terms:\n- Fees: Not specified\n- Payment Structure: Not specified\n- Scope Summary: The agreement allows each party to disclose or make available information in connection with the purpose, which is to evaluate whether to enter into a business relationship with the other party.\n\n5. Overall Concise Summary:\n- The agreement is a mutual non-disclosure agreement that allows each party to disclose or make available information in connection with the purpose.\n- The agreement has a term of 1 year from the effective date and can be terminated by either party upon written notice.\n- The receiving party is required to protect the confidential information using at least the same protections the receiving party uses for its own similar information.\n- The agreement does not grant any license under the intellectual property rights of the disclosing party.\n\n6. Contract Purpose: The purpose of this Mutual Non-Disclosure Agreement (MNDA) is to protect Confidential Information shared between parties.\n\n7. Parties Involved: Not specified in the contract excerpt.\n\n8. Important Dates: Not specified in the contract excerpt.\n\n9. Main Commercial Terms:\n- Fees: Not specified in the contract excerpt.\n- Payment Structure: Not specified in the contract excerpt.\n- Scope Summary: The agreement applies to Confidential Information shared between the Disclosing Party and the Receiving Party.\n\n10. Overall Concise Summary:\n- The agreement grants the Receiving Party limited access to Confidential Information from the Disclosing Party.\n- The Disclosing Party retains all intellectual property rights in its Confidential Information.\n- Breach of the agreement may cause irreparable harm, and monetary damages are insufficient remedies.\n- The agreement can only be amended or modified in writing signed by both parties.\n- Notices and requests under the agreement must be sent in writing to the specified email or postal addresses.\n\n11. Breach of the agreement may cause irreparable harm, and monetary damages are insufficient remedies.\n\n12. The agreement can only be amended or modified in writing signed by both parties.\n\n13. Notices and requests under the agreement must be sent in writing to the specified email or postal addresses.",
+    "Party-wise Obligations": "**Party-wise Obligations**\n\n* **Party 1 (Disclosing Party)**\n\t+ Responsibilities and deliverables: None specified\n\t+ Payment obligations: Not specified\n\t+ Delivery obligations and service standards: Not specified\n\t+ Deadlines, milestones, and conditions: None specified\n* **Party 2 (Receiving Party)**\n\t+ Responsibilities and deliverables:\n\t\t- Use Confidential Information solely for the Purpose\n\t\t- Protect Confidential Information using at least the same protections the Receiving Party uses for its own similar information\n\t\t- Cooperate with the Disclosing Party's efforts to obtain confidential treatment for the Confidential Information\n\t+ Payment obligations: Not specified\n\t+ Delivery obligations and service standards: Not specified\n\t+ Deadlines, milestones, and conditions:\n\t\t- The Receiving Party's obligations relating to Confidential Information will survive for the Term of Confidentiality, despite any expiration or termination of this MNDA",
+    "Termination Clauses": "* Termination conditions: Not specified\n* Notice periods and cure periods: Not specified\n* Grounds for immediate or breach-based termination: Either party may terminate this MNDA for any or no reason upon written notice to the other party (Section 5. Term and Termination)\n* Consequences of termination: The Receiving Party's obligations relating to Confidential Information will survive for the Term of Confidentiality, despite any expiration or termination of this MNDA (Section 5. Term and Termination)\n* Assignment of the MNDA: Not specified\n* Amendment, modification, waiver, or supplementation of the MNDA: Requires an agreement in writing signed by both parties",
+    "Penalty Clauses": "### Penalty Clauses\n\n* Section 4: Disclosures Required by Law. The Receiving Party may disclose Confidential Information to the extent required by law, regulation or regulatory authority, subpoena or court order, provided (to the extent legally permitted) it provides the Disclosing Party reasonable advance notice of the required disclosure and reasonably cooperates, at the Disclosing Party's expense, with the Disclosing Party's efforts to obtain confidential treatment for the Confidential Information.\n* Section 6: Return or Destruction of Confidential Information. The Receiving Party will: (a) cease using Confidential Information; (b) promptly after the Disclosing Party's written request, destroy all Confidential Information in the Receiving Party's possession or control or return it to the Disclosing Party; and (c) if requested by the Disclosing Party, confirm its compliance with these obligations in writing.\n\n### Not Found in the Contract",
+    "Renewal Terms": "### Consolidated Renewal Terms\n\n* Contract duration / initial term: The MNDA term can be 1 year(s) from the Effective Date.\n* Automatic renewal triggers: Not specified.\n* Renewal or non-renewal notice periods: Not specified.\n* Expiry conditions and price-escalation terms on renewal: Not specified.\n* Termination: The MNDA term can be terminated by either party upon written notice.\n* Obligations after termination: The Receiving Party's obligations relating to Confidential Information will survive for the Term of Confidentiality.\n* Confidential Information handling: The Receiving Party must cease using Confidential Information, destroy or return it upon request, and confirm its compliance in writing upon request.\n\n### Not Found in the Contract",
+    "Flagged Risk Clauses": "DISCLAIMER: The risk flags below are AI-generated findings derived strictly from the uploaded contract text and require professional legal review before any decision or reliance.\n\nHere are the consolidated AI-flagged contract risk findings, with duplicates removed, original [Page X] citations preserved, and every risk point prefixed with '[AI-Generated Finding - Requires Professional Legal Review]':\n\n### Chunk 1 (Pages 1-2)\n\n[AI-Generated Finding - Requires Professional Legal Review]\n\n* The clause in section 4, \"Disclosures Required by Law,\" may be considered a potential risk clause due to the lack of specificity regarding the amount or nature of the penalty or liability for non-compliance, which could lead to uncertainty and potential financial risks for the Disclosing Party. [Page 2]\n* The clause in section 4, \"Disclosures Required by Law,\" also lacks clarity regarding the specific requirements for the Disclosing Party's cooperation and the extent of the liability for non-compliance, which could lead to confusion and potential disputes. [Page 2]\n* The clause in section 5, \"Term and Termination,\" may be considered an unbalanced obligation due to the Receiving Party's obligations relating to Confidential Information surviving for the Term of Confidentiality, despite any expiration or termination of the MNDA. [Page 2]\n* The clause in section 6, \"Return or Destruction of Confidential Information,\" may also be considered a potential risk clause due to the uncertainty regarding the amount of liability for non-compliance and the potential consequences for the Disclosing Party. [Page 2]\n* The clause in section 7, \"Proprietary Rights,\" may be considered an unbalanced obligation due to the Disclosing Party retaining all of its intellectual property and other rights in its Confidential Information, while the disclosure to the Receiving Party grants no license under such rights. [Page 2]\n\n### Chunk 2 (Pages 2-3)\n\n[AI-Generated Finding - Requires Professional Legal Review]\n\n* Clause 8's \"ALL CONFIDENTIAL INFORMATION IS PROVIDED 'AS IS', WITH ALL FAULTS, AND WITHOUT WARRANTIES, INCLUDING THE IMPLIED WARRANTIES OF TITLE, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.\" may be considered an unusual penalty provision as it disclaims all warranties without specifying any cap on liability. [Page 3]\n* Clause 9's \"Governing Law and Jurisdiction. This MNDA and all matters relating hereto are governed by, and construed in accordance with, the laws of the State of Governing Law, without regard to the conflict of laws provisions of such Governing Law.\" lacks clarity regarding the exact state or jurisdiction, which may lead to ambiguity. [Page 3]\n* Clause 11's \"Neither party has an obligation under this MNDA to disclose Confidential Information to the other or proceed with any proposed transaction.\" may be considered unbalanced as it allows one party to withhold information or refrain from proceeding with a transaction without any corresponding obligation from the other party. [Page 3]\n* Clause 7's \"Proprietary Rights. The Disclosing Party retains all of its intellectual property and other rights in its Confidential Information and its disclosure to the Receiving Party grants no license under such rights.\" may raise concerns about the protection of confidential information and potential compliance with regulatory requirements. [Page"
+  },
+  "generated_package_utc": "2026-12-24T01:32:38.251894+00:00"
+}

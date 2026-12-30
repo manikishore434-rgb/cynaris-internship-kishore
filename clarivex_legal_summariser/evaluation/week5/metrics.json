@@ -1,0 +1,277 @@
+{
+  "generated_utc": "2026-12-30T02:22:16.316958+00:00",
+  "model": "llama3.2:3b",
+  "inference_mode": "offline_local_ollama_http_127_0_0_1_11434",
+  "aggregate": {
+    "contracts_tested": 5,
+    "successful_document_processing": 5,
+    "output_files_present": "35/35",
+    "six_section_completeness": "30/30",
+    "six_section_completeness_rate": 1.0,
+    "strict_clause_presence": {
+      "tp": 27,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.9474
+    },
+    "semantic_clause_presence": {
+      "tp": 27,
+      "fp": 1,
+      "tn": 2,
+      "fn": 0,
+      "precision": 0.9643,
+      "recall": 1.0,
+      "f1": 0.9818
+    },
+    "key_fact_recall_dev": {
+      "matched": 16,
+      "total": 17,
+      "rate": 0.9412
+    },
+    "key_fact_recall_held_out": {
+      "matched": 34,
+      "total": 37,
+      "rate": 0.9189
+    },
+    "key_fact_recall_all_annotated": {
+      "matched": 50,
+      "total": 54,
+      "rate": 0.9259
+    },
+    "citation_coverage_rate": 0.5667,
+    "citation_coverage": "17/30",
+    "valid_page_tags": "93/110",
+    "valid_page_tag_rate": 0.8455,
+    "ollama_http_success": "54/54",
+    "ollama_http_success_rate": 1.0,
+    "truncated_calls": "5/54",
+    "truncation_rate": 0.0926,
+    "avg_active_seconds_per_contract": 651.38,
+    "avg_active_seconds_per_chunk": 465.27,
+    "total_active_seconds": 3256.88,
+    "total_chunks": 7
+  },
+  "contracts": [
+    {
+      "contract_id": "contract_01",
+      "filename": "common_paper_mutual_nda.pdf",
+      "document_type": "public_real_template",
+      "split": "public_validation",
+      "pages": 3,
+      "chars": 9069,
+      "chunks": 2,
+      "model": "llama3.2:3b",
+      "http_calls": "18/18",
+      "truncated_calls": 1,
+      "active_seconds": 1123.42,
+      "has_key_fact_gt": false,
+      "key_fact_recall": "N/A",
+      "source_provenance": "verified_week3_run"
+    },
+    {
+      "contract_id": "contract_02",
+      "filename": "representative_commercial_msa.pdf",
+      "document_type": "anonymized_representative",
+      "split": "representative_validation",
+      "pages": 6,
+      "chars": 6422,
+      "chunks": 2,
+      "model": "llama3.2:3b",
+      "http_calls": "18/18",
+      "truncated_calls": 4,
+      "active_seconds": 1127.0,
+      "has_key_fact_gt": false,
+      "key_fact_recall": "N/A",
+      "source_provenance": "verified_week3_run"
+    },
+    {
+      "contract_id": "contract_03",
+      "filename": "synthetic_dev_msa.pdf",
+      "document_type": "synthetic_fixture",
+      "split": "development",
+      "pages": 4,
+      "chars": 2246,
+      "chunks": 1,
+      "model": "llama3.2:3b",
+      "http_calls": "6/6",
+      "truncated_calls": 0,
+      "active_seconds": 398.98,
+      "has_key_fact_gt": true,
+      "key_fact_recall": "16/17",
+      "source_provenance": "verified_week3_run"
+    },
+    {
+      "contract_id": "contract_04",
+      "filename": "synthetic_heldout_supply.pdf",
+      "document_type": "synthetic_fixture",
+      "split": "held_out",
+      "pages": 4,
+      "chars": 2070,
+      "chunks": 1,
+      "model": "llama3.2:3b",
+      "http_calls": "6/6",
+      "truncated_calls": 0,
+      "active_seconds": 335.35,
+      "has_key_fact_gt": true,
+      "key_fact_recall": "16/17",
+      "source_provenance": "verified_week3_run"
+    },
+    {
+      "contract_id": "contract_05",
+      "filename": "p52_contract_5.md",
+      "document_type": "synthetic_fixture_p52",
+      "split": "held_out",
+      "pages": 1,
+      "chars": 1825,
+      "chunks": 1,
+      "model": "llama3.2:3b",
+      "http_calls": "6/6",
+      "truncated_calls": 0,
+      "active_seconds": 272.13,
+      "has_key_fact_gt": true,
+      "key_fact_recall": "18/20",
+      "source_provenance": "live_week5_run"
+    }
+  ],
+  "rows": [
+    {
+      "category": "Operational",
+      "metric_name": "Sample contracts tested",
+      "count_or_denominator": "5 / 5",
+      "measured_value": "1.0",
+      "status": "MEASURED",
+      "notes": "1 public + 1 anonymized + 3 synthetic (incl. p52_contract_5.md)"
+    },
+    {
+      "category": "Operational",
+      "metric_name": "Successful PDF/text extraction",
+      "count_or_denominator": "5 / 5",
+      "measured_value": "1.0",
+      "status": "MEASURED",
+      "notes": "0 empty pages; digital text PDFs"
+    },
+    {
+      "category": "Operational",
+      "metric_name": "Output files complete",
+      "count_or_denominator": "35 / 35",
+      "measured_value": "1.0",
+      "status": "MEASURED",
+      "notes": "6 .md sections + complete_summary.json per contract"
+    },
+    {
+      "category": "Operational",
+      "metric_name": "Six-section output completeness",
+      "count_or_denominator": "30 / 30",
+      "measured_value": "1.0",
+      "status": "MEASURED",
+      "notes": "All 6 categories populated across 5 contracts"
+    },
+    {
+      "category": "Operational",
+      "metric_name": "Ollama HTTP success rate",
+      "count_or_denominator": "54/54",
+      "measured_value": "1.0",
+      "status": "MEASURED",
+      "notes": "Localhost-only llama3.2:3b (0 cloud calls)"
+    },
+    {
+      "category": "Operational",
+      "metric_name": "Truncated LLM calls",
+      "count_or_denominator": "5/54",
+      "measured_value": "0.0926",
+      "status": "MEASURED_WITH_LIMITATIONS",
+      "notes": "c01: 1 (640), c02: 4 (384), c05: logged live"
+    },
+    {
+      "category": "Operational",
+      "metric_name": "Avg active time per contract",
+      "count_or_denominator": "651.38 s",
+      "measured_value": "651.38",
+      "status": "MEASURED",
+      "notes": "CPU inference excluding laptop sleep"
+    },
+    {
+      "category": "Operational",
+      "metric_name": "Avg active time per chunk",
+      "count_or_denominator": "465.27 s",
+      "measured_value": "465.27",
+      "status": "MEASURED",
+      "notes": "7 total overlapping chunks"
+    },
+    {
+      "category": "Clause Presence",
+      "metric_name": "Strict exact-string P / R / F1",
+      "count_or_denominator": "TP=27 FP=3 TN=0 FN=0",
+      "measured_value": "0.9 / 1.0 / 0.9474",
+      "status": "MEASURED",
+      "notes": "Penalises prose around 'Not Found'"
+    },
+    {
+      "category": "Clause Presence",
+      "metric_name": "Semantic absence P / R / F1",
+      "count_or_denominator": "TP=27 FP=1 TN=2 FN=0",
+      "measured_value": "0.9643 / 1.0 / 0.9818",
+      "status": "MEASURED",
+      "notes": "c01 Penalty is genuine FP"
+    },
+    {
+      "category": "Key-Fact Grounding",
+      "metric_name": "Key-fact recall (development, c03)",
+      "count_or_denominator": "16 / 17",
+      "measured_value": "0.9412",
+      "status": "MEASURED_SMALL_SET",
+      "notes": "ground_truth.json"
+    },
+    {
+      "category": "Key-Fact Grounding",
+      "metric_name": "Key-fact recall (held_out, c04+c05)",
+      "count_or_denominator": "34 / 37",
+      "measured_value": "0.9189",
+      "status": "MEASURED_SMALL_SET",
+      "notes": "ground_truth.json + p52_clause_answer_key.csv"
+    },
+    {
+      "category": "Key-Fact Grounding",
+      "metric_name": "Key-fact recall (all 3 annotated)",
+      "count_or_denominator": "50 / 54",
+      "measured_value": "0.9259",
+      "status": "MEASURED_SMALL_SET",
+      "notes": "Substring match across c03, c04, c05"
+    },
+    {
+      "category": "Source Traceability",
+      "metric_name": "Section citation coverage",
+      "count_or_denominator": "17/30",
+      "measured_value": "0.5667",
+      "status": "MEASURED_WITH_GAPS",
+      "notes": "Sections with >=1 [Page X] tag"
+    },
+    {
+      "category": "Source Traceability",
+      "metric_name": "Valid integer [Page X] tag rate",
+      "count_or_denominator": "93/110",
+      "measured_value": "0.8455",
+      "status": "MEASURED_WITH_ERRORS",
+      "notes": "Rejects clause-style [Page 7.x] tags"
+    },
+    {
+      "category": "Semantic Prose",
+      "metric_name": "ROUGE-1 / ROUGE-2 / ROUGE-L",
+      "count_or_denominator": "N/A",
+      "measured_value": "NOT_EVALUATED",
+      "status": "NOT_EVALUATED_NO_REFERENCE",
+      "notes": "No independent human-written reference prose summaries"
+    },
+    {
+      "category": "Human Assessment",
+      "metric_name": "Two-lawyer rating (target >=4.0/5.0)",
+      "count_or_denominator": "0 reviewers",
+      "measured_value": "NOT_EVALUATED",
+      "status": "PENDING_HUMAN_INPUT",
+      "notes": "No actual lawyer feedback collected yet"
+    }
+  ]
+}

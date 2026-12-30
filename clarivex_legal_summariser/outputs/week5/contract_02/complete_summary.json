@@ -1,0 +1,76 @@
+{
+  "contract_id": "contract_02",
+  "filename": "representative_commercial_msa.pdf",
+  "title": "Anonymized Commercial Master Services Agreement (6-page, 2-chunk)",
+  "document_type": "anonymized_representative",
+  "split": "representative_validation",
+  "license_and_provenance": "Non-confidential anonymized representative test fixture",
+  "model": "llama3.2:3b",
+  "inference_mode": "offline_local_ollama_http_127_0_0_1_11434",
+  "source_pdf_sha256": "bcc65472ee7d8575a6645ffd6de3d37f0a86b75a97331fea83fa9302f27051bb",
+  "raw_report_path": "evaluation/actual_outputs/representative_commercial_msa_analysis.md",
+  "raw_report_sha256": "2f09aea8f39722b8f920af8a444f783ee21ac279ef0f097802a816ef33f634d0",
+  "page_count": 6,
+  "empty_pages": [],
+  "extracted_chars": 6422,
+  "chunk_count": 2,
+  "elapsed_wall_seconds": 10667.15,
+  "runtime_note": "~1127s active CPU across 17 non-sleep calls (wall includes ~2h39m laptop sleep)",
+  "ollama_http_calls": 18,
+  "ollama_http_success": 18,
+  "ollama_truncated_calls": 4,
+  "expected_present_categories": [
+    "Executive Summary",
+    "Party-wise Obligations",
+    "Termination Clauses",
+    "Penalty Clauses",
+    "Renewal Terms",
+    "Flagged Risk Clauses"
+  ],
+  "expected_absent_categories": [],
+  "clause_presence_metrics": {
+    "tp": 6,
+    "fp": 0,
+    "tn": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "per_category": {
+      "Executive Summary": "TP",
+      "Party-wise Obligations": "TP",
+      "Termination Clauses": "TP",
+      "Penalty Clauses": "TP",
+      "Renewal Terms": "TP",
+      "Flagged Risk Clauses": "TP"
+    }
+  },
+  "key_fact_metrics": null,
+  "citation_audit": {
+    "total_page_tags": 23,
+    "valid_page_tags": 16,
+    "malformed_tags": [
+      "Termination Clauses: [Page 7.1]",
+      "Termination Clauses: [Page 7.2]",
+      "Termination Clauses: [Page 7.3]",
+      "Termination Clauses: [Page 7.4]",
+      "Termination Clauses: [Page 6.2]",
+      "Termination Clauses: [Page 7.3]",
+      "Termination Clauses: [Page 7.7]"
+    ],
+    "out_of_range_tags": [],
+    "sections_with_citation": 4,
+    "citation_coverage_rate": 0.6667,
+    "page_tag_validity_rate": 0.6957
+  },
+  "manual_audit_notes": "num_predict=384 truncated 4 section tails (Exec Summary, Obligations, Termination, Flagged Risks). Termination placed clause numbers inside [Page 7.1]-[Page 7.4] and non-existent [Page 7.7]. Penalty and Renewal appended contradictory trailing Not Found blocks after valid items.",
+  "sections": {
+    "Executive Summary": "**Executive Summary**\n\n**Contract Purpose:**\nThe purpose of this contract is to outline the terms and conditions for Enterprise Software and Advisory Services between Deccan Logistics Holdings Pvt. Ltd. (Customer) and Crestline Analytics Solutions LLP (Provider).\n\n**Parties Involved:**\n\n* Deccan Logistics Holdings Pvt. Ltd., a company incorporated under the Companies Act, 2013, having its registered office at Mumbai, Maharashtra (Customer)\n* Crestline Analytics Solutions LLP, a limited liability partnership having its office at Bengaluru, Karnataka (Provider)\n\n**Important Dates:**\n\n* Effective Date: 01 April 2026\n* Signing Date: Not specified\n* Start Date: Not specified\n* End Date: Not specified\n\n**Main Commercial Terms:**\n\n* Annual platform fee: INR 18,00,000 payable in four equal quarterly instalments of INR 4,50,000 each, plus applicable GST\n* Initial implementation services: billed as a one-time fixed fee of INR 3,00,000 upon milestone sign-off\n* Fees: Annual platform fees with a 25% early exit fee for Customer's convenience termination\n* Payment Structure: Monthly pro-rata platform fee with service credits for low software availability\n\n**Scope Summary:**\n* Provider will configure, deploy, and support an on-premise fleet-reporting software suite and provide quarterly advisory reviews for Customer's internal logistics operations.\n* Customer will provision compliant local server hardware and facility access within 10 Business Days following the Effective Date.\n* Provider will maintain telephone and email technical support from 09:00 to 19:00 IST on Business Days, targeting 99.5% software availability measured monthly.\n* Customer will pay all undisputed invoices within 30 calendar days from the date of invoice receipt via NEFT/RTGS transfer.\n\n**Contract Terms:**\n\n* Initial Term: 24 months (",
+    "Party-wise Obligations": "### Consolidated Party-wise Obligations\n\n#### Customer (Deccan Logistics Holdings Pvt. Ltd.)\n\n* Responsibilities and deliverables:\n + Provision of compliant local server hardware and facility access within 10 Business Days following the Effective Date.\n + Payment of all undisputed invoices within 30 calendar days from the date of invoice receipt via NEFT/RTGS transfer.\n + Nomination of one authorised project manager to provide timely feedback, review deliverables within 7 Business Days, and approve milestone certificates.\n* Payment obligations:\n + Annual platform fee of INR 18,00,000 payable in four equal quarterly instalments of INR 4,50,000 each, plus applicable GST.\n + Initial implementation services billed as a one-time fixed fee of INR 3,00,000 upon milestone sign-off.\n* Delivery obligations and service standards:\n + Not specified\n* Deadlines, milestones, and conditions:\n + 10 Business Days following the Effective Date for provision of compliant local server hardware and facility access.\n + 30 calendar days from the date of invoice receipt for payment of undisputed invoices.\n + 7 Business Days for review of deliverables and approval of milestone certificates.\n\n#### Provider (Crestline Analytics Solutions LLP)\n\n* Responsibilities and deliverables:\n + Configuration, deployment, and support of an on-premise fleet-reporting software suite.\n + Quarterly advisory reviews for Customer's internal logistics operations.\n* Payment obligations:\n + Not specified\n* Delivery obligations and service standards:\n + 99.5% software availability measured monthly.\n + Telephone and email technical support from 09:00 to 19:00 IST on Business Days.\n + Completion of installation and user acceptance testing within 45 calendar days from the Effective Date.\n* Deadlines, milestones, and conditions:\n + 45 calendar days from the Effective Date for completion of installation and user acceptance testing.\n + 5th Business Day of each calendar",
+    "Termination Clauses": "### Consolidated Termination Clauses\n\n* **Termination for Cause**: Either party may terminate this Agreement if the other party commits a material breach and fails to cure such breach within 30 calendar days after receiving written notice specifying the breach. ([Page 7.1])\n* **Termination for Insolvency**: Either party may terminate immediately upon written notice if the other party enters liquidation, insolvency proceedings, or ceases carrying on business. ([Page 7.2])\n* **Termination for Convenience**: Customer may terminate this Agreement for convenience upon 90 calendar days' prior written notice, subject to payment of an early exit fee equal to 25% of the remaining unpaid fee for the then-current term. ([Page 7.3])\n* **Post-Termination Duties**: Within 15 calendar days after termination or expiry, Provider shall export and return all Customer data in standard CSV format and certify permanent deletion of any temporary working copies. ([Page 7.4])\n* **Notice Period for Non-Renewal**: Upon expiration of the Initial Term, this Agreement shall automatically renew for successive 12-month renewal terms unless either party delivers written notice of non-renewal at least 60 calendar days prior to the end of the then-current term. ([Page 6.2])\n* **Early Exit Fee**: Customer may terminate this Agreement for convenience upon 90 calendar days' prior written notice, subject to payment of an early exit fee equal to 25% of the remaining unpaid fee for the then-current term. ([Page 7.3])\n* **Liquidated Damages for Delayed Deployment**: If Provider fails to complete deployment within 45 calendar days due to reasons attributable to Provider, Provider shall pay liquidated damages of 0.5% of the implementation fee (INR 1,500) per day. ([Page 7.7])\n* **Post",
+    "Penalty Clauses": "### Consolidated Penalty Clauses\n\n1. **Liquidated Damages**\n   - 0.5% of the implementation fee (INR 1,500) per day of delay in delivery due to Provider's reasons (Section 8.1, [Page 5])\n   - Capped at 10% of the implementation fee (INR 30,000)\n\n2. **Service Credits**\n   - 5% of the applicable monthly pro-rata platform fee for each full 1% shortfall in monthly software availability (Section 8.2, [Page 5])\n   - Capped at 15% of the quarterly fee\n\n3. **Late Payment Interest**\n   - Simple interest at 1.5% per month (or the maximum rate permitted by law, if lower) until paid in full (Section 8.3, [Page 5])\n\n4. **Early Exit Fee**\n   - 25% of the remaining unpaid fee for the then-current term (Section 7.3, [Page 4])\n\n5. **Breach Compensation**\n   - Nothing in Section 8.1 or 8.2 excludes claims for wilful misconduct or breach of confidentiality (Section 8.4, [Page 5])\n\n### Not Found in the Contract\n- Late payment charges or interest rates\n- Breach-related penalties and service-credit deductions\n- Compensation or indemnification payment obligations tied to breach/default\n- Financial penalties",
+    "Renewal Terms": "### Consolidated Renewal Terms\n\n1. **Contract Duration / Initial Term**: \n   - Initial term: 24 months (6.1 [Page 4])\n   - Contract duration: 01 April 2026 (not specified as initial term, but contract duration is mentioned)\n\n2. **Renewal Conditions and Extension Options**:\n   - Automatic renewal for successive 12-month renewal terms (6.2 [Page 4])\n\n3. **Automatic Renewal Triggers**:\n   - Upon expiration of the Initial Term (6.2 [Page 4])\n\n4. **Renewal or Non-Renewal Notice Periods**:\n   - Written notice of non-renewal at least 60 calendar days prior to the end of the then-current term (6.2 [Page 4])\n\n5. **Expiry Conditions and Price-Escalation Terms on Renewal**:\n   - Provider may adjust annual platform fees upon any renewal term by up to 8% above the preceding term's fee (6.3 [Page 5])\n   - Written notice of the revised fee is given at least 90 calendar days before renewal (6.3 [Page 5])\n\n6. **Renewal Pricing Notice Period**:\n   - Written notice of the revised fee is given at least 90 calendar days before renewal (6.3 [Page 5])\n\n7. **Early Exit Fee**:\n   - Customer may terminate for convenience upon 90 calendar days' prior written notice, subject to payment of an early exit fee equal to 25% of the remaining unpaid fee for the then-current term (7.3 [Page 5])\n\n### Not Found in the Contract\n\nNot Found in the Contract.",
+    "Flagged Risk Clauses": "DISCLAIMER: The risk flags below are AI-generated findings derived strictly from the uploaded contract text and require professional legal review before any decision or reliance.\n\nHere are the consolidated AI-flagged contract risk findings with the requested modifications:\n\n### Consolidated Findings\n\n[AI-Generated Finding - Requires Professional Legal Review] [Page 1]\n\nFlagged Risk Clause: Ambiguous language in \"No Customer operational data shall be transmitted to any external cloud service.\"\n\nThe phrase \"No Customer operational data shall be transmitted to any external cloud service\" is unclear and may be interpreted in different ways. It is not specified what type of data is excluded from transmission, or what constitutes an \"external cloud service.\" This ambiguity may lead to confusion or disputes between the parties.\n\n[AI-Generated Finding - Requires Professional Legal Review] [Page 2]\n\nFlagged Risk Clause: Unbalanced obligations in \"Provider shall maintain telephone and email technical support from 09:00 to 19:00 IST on Business Days, targeting 99.5% software availability measured monthly.\"\n\nThe provision for technical support (09:00 to 19:00 IST) may be seen as restrictive, as it limits the availability of support to a specific time frame. Additionally, the target availability of 99.5% may be challenging to meet, and the provision for measuring monthly may lead to disputes over what constitutes a \"Business Day\" and how availability is measured.\n\n[AI-Generated Finding - Requires Professional Legal Review] [Page 2]\n\nFlagged Risk Clause: Unusual penalty provisions in \"Customer shall pay all undisputed invoices within 30 calendar days from the date of invoice receipt via NEFT/RTGS transfer.\"\n\nThe provision for payment via NEFT/RTGS transfer may be seen as unusual, as it specifies a particular payment method. Additionally, the requirement to pay all undisputed invoices within 30 calendar days may be seen as overly restrictive, as it does not provide for any provisions for disputes or payment delays.\n\n[AI-Generated Finding - Requires Professional Legal Review] [Page"
+  },
+  "generated_package_utc": "2026-12-24T01:32:38.261895+00:00"
+}

@@ -1,0 +1,18 @@
+category,metric_name,count_or_denominator,measured_value,status,notes
+Operational,Sample contracts tested,5 / 5,1.0,MEASURED,1 public + 1 anonymized + 3 synthetic (incl. p52_contract_5.md)
+Operational,Successful PDF/text extraction,5 / 5,1.0,MEASURED,0 empty pages; digital text PDFs
+Operational,Output files complete,35 / 35,1.0,MEASURED,6 .md sections + complete_summary.json per contract
+Operational,Six-section output completeness,30 / 30,1.0,MEASURED,All 6 categories populated across 5 contracts
+Operational,Ollama HTTP success rate,54/54,1.0,MEASURED,Localhost-only llama3.2:3b (0 cloud calls)
+Operational,Truncated LLM calls,5/54,0.0926,MEASURED_WITH_LIMITATIONS,"c01: 1 (640), c02: 4 (384), c05: logged live"
+Operational,Avg active time per contract,651.38 s,651.38,MEASURED,CPU inference excluding laptop sleep
+Operational,Avg active time per chunk,465.27 s,465.27,MEASURED,7 total overlapping chunks
+Clause Presence,Strict exact-string P / R / F1,TP=27 FP=3 TN=0 FN=0,0.9 / 1.0 / 0.9474,MEASURED,Penalises prose around 'Not Found'
+Clause Presence,Semantic absence P / R / F1,TP=27 FP=1 TN=2 FN=0,0.9643 / 1.0 / 0.9818,MEASURED,c01 Penalty is genuine FP
+Key-Fact Grounding,"Key-fact recall (development, c03)",16 / 17,0.9412,MEASURED_SMALL_SET,ground_truth.json
+Key-Fact Grounding,"Key-fact recall (held_out, c04+c05)",34 / 37,0.9189,MEASURED_SMALL_SET,ground_truth.json + p52_clause_answer_key.csv
+Key-Fact Grounding,Key-fact recall (all 3 annotated),50 / 54,0.9259,MEASURED_SMALL_SET,"Substring match across c03, c04, c05"
+Source Traceability,Section citation coverage,17/30,0.5667,MEASURED_WITH_GAPS,Sections with >=1 [Page X] tag
+Source Traceability,Valid integer [Page X] tag rate,93/110,0.8455,MEASURED_WITH_ERRORS,Rejects clause-style [Page 7.x] tags
+Semantic Prose,ROUGE-1 / ROUGE-2 / ROUGE-L,N/A,NOT_EVALUATED,NOT_EVALUATED_NO_REFERENCE,No independent human-written reference prose summaries
+Human Assessment,Two-lawyer rating (target >=4.0/5.0),0 reviewers,NOT_EVALUATED,PENDING_HUMAN_INPUT,No actual lawyer feedback collected yet

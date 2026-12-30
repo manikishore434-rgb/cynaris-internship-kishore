@@ -1,0 +1,76 @@
+{
+  "contract_id": "contract_03",
+  "filename": "synthetic_dev_msa.pdf",
+  "title": "Synthetic Development Master Services Agreement (Meridian Retail / Northstar Tech)",
+  "document_type": "synthetic_fixture",
+  "split": "development",
+  "license_and_provenance": "Non-confidential synthetic evaluation fixture (create_synthetic_contracts.py)",
+  "model": "llama3.2:3b",
+  "inference_mode": "offline_local_ollama_http_127_0_0_1_11434",
+  "source_pdf_sha256": "e915229cc161027174bcbc6a2cdb9db1041e4a2fafdacc1f1e4d90a4c64087cc",
+  "raw_report_path": "evaluation/actual_outputs/synthetic_dev_msa_analysis.md",
+  "raw_report_sha256": "47441aea054313ebe21c59a90a951e490dbde44b0cad9875a1df05a2b2839d7b",
+  "page_count": 4,
+  "empty_pages": [],
+  "extracted_chars": 2246,
+  "chunk_count": 1,
+  "elapsed_wall_seconds": 398.98,
+  "runtime_note": "398.98s active CPU",
+  "ollama_http_calls": 6,
+  "ollama_http_success": 6,
+  "ollama_truncated_calls": 0,
+  "expected_present_categories": [
+    "Executive Summary",
+    "Party-wise Obligations",
+    "Termination Clauses",
+    "Renewal Terms",
+    "Flagged Risk Clauses"
+  ],
+  "expected_absent_categories": [
+    "Penalty Clauses"
+  ],
+  "clause_presence_metrics": {
+    "tp": 5,
+    "fp": 1,
+    "tn": 0,
+    "fn": 0,
+    "precision": 0.8333,
+    "recall": 1.0,
+    "f1_score": 0.9091,
+    "per_category": {
+      "Executive Summary": "TP",
+      "Party-wise Obligations": "TP",
+      "Termination Clauses": "TP",
+      "Penalty Clauses": "FP",
+      "Renewal Terms": "TP",
+      "Flagged Risk Clauses": "TP"
+    }
+  },
+  "key_fact_metrics": {
+    "facts_matched": 16,
+    "facts_total": 17,
+    "key_fact_recall": 0.9412,
+    "missed_facts": [
+      "Flagged Risk Clauses: 'unilaterally'"
+    ]
+  },
+  "citation_audit": {
+    "total_page_tags": 38,
+    "valid_page_tags": 38,
+    "malformed_tags": [],
+    "out_of_range_tags": [],
+    "sections_with_citation": 5,
+    "citation_coverage_rate": 0.8333,
+    "page_tag_validity_rate": 1.0
+  },
+  "manual_audit_notes": "Absent Penalty Clauses correctly detected. Known model errors: Risk #8 misattributed Vendor SLA to Client 2.2; Risk #10 contradicted the 45-day non-renewal notice.",
+  "sections": {
+    "Executive Summary": "### Chunk 1 (Pages 1-4)\n**Executive Summary**\n\n1. **Contract Purpose**: The purpose of this Master Services Agreement is to outline the terms and conditions for the development and maintenance of an offline desktop analytics utility for Meridian Retail Pvt. Ltd. (Client) by Northstar Tech Solutions LLP (Vendor) [Page 1].\n2. **Parties Involved**: The parties involved are Meridian Retail Pvt. Ltd. (Client) and Northstar Tech Solutions LLP (Vendor) [Page 1].\n3. **Important Dates**: \n   - Effective Date: 15 January 2026 [Page 1]\n   - Initial Term: 12 months from the Effective Date [Page 4]\n   - Renewal Terms: Successive 12-month periods unless either party issues written notice of non-renewal at least 45 days before the end of the then-current term [Page 4]\n4. **Main Commercial Terms**: \n   - Fixed Fee: INR 4,50,000 per quarter for the services described in this Agreement [Page 1]\n   - Payment Structure: Client shall pay undisputed quarterly invoices within 30 days of invoice receipt [Page 2]\n   - Scope Summary: Vendor shall develop and maintain an offline desktop analytics utility for Client's internal operations [Page 1]\n5. **Overall Concise Summary**:\n   - Vendor will develop and maintain an offline desktop analytics utility for Client's internal operations.\n   - Client shall pay a fixed fee of INR 4,50,000 per quarter for the services described in this Agreement.\n   - The initial term is 12 months, with the option to renew for successive 12-month periods unless either party issues written notice of non-renewal at least 45 days before the end of the then-current term.\n   - Vendor assumes uncapped liability for all indirect, special, and consequential damages arising out of or relating to this Agreement.",
+    "Party-wise Obligations": "### Chunk 1 (Pages 1-4)\nHere are the Party-wise Obligations extracted from the contract excerpts:\n\n**Meridian Retail Pvt. Ltd. (Client)**\n\n* Responsibilities and deliverables:\n + Supply sanitised sample datasets within 10 business days of request [Page 2, 2.2]\n* Payment obligations:\n + Pay undisputed quarterly invoices within 30 days of invoice receipt [Page 2, 2.2]\n* Delivery obligations and service standards:\n + Not specified\n* Deadlines, milestones, and conditions:\n + Not specified\n\n**Northstar Tech Solutions LLP (Vendor)**\n\n* Responsibilities and deliverables:\n + Deliver the offline desktop analytics software and user documentation [Page 2, 2.1]\n + Submit written monthly status reports by the 5th business day of each month [Page 2, 2.1]\n + Provide technical support targeting 99.5% application availability during business hours [Page 2, 2.1]\n* Payment obligations:\n + Not specified\n* Delivery obligations and service standards:\n + Not specified\n* Deadlines, milestones, and conditions:\n + Not specified\n\n**Termination**\n\n* Both parties:\n + Termination for Cause: 30 days written notice, provided the breaching party fails to cure the breach within a 15-day cure period [Page 3, 3.1]\n + Termination for Convenience: 60 days prior written notice [Page 3, 3.2]\n + Consequences of Termination: Vendor shall return or permanently delete all Client datasets within 10 calendar days, and Client shall pay all fees accrued up to the termination date [Page 3, 3.3]\n\n**Renewal**\n\n* Both parties:\n + Renewal terms: 12-month periods, with mutual written agreement to review fees [Page 4, 4]\n + Non-renewal notice: at least 45 days prior to the end of the then-current term [Page 4, 4]\n\n**Liability and Scope**\n\n* Vendor:\n + Uncapped liability for all indirect, special, and consequential damages arising out of or relating to this Agreement [Page 4, 5]\n* Client:\n + May unilaterally modify the service scope at any time without additional fees or written change order [Page 4, 5]",
+    "Termination Clauses": "### Chunk 1 (Pages 1-4)\nHere are the Termination Clauses extracted from the contract excerpts:\n\n1. Termination for Cause: Either party may terminate this Agreement for material breach upon 30 days written notice, provided the breaching party fails to cure the breach within a 15-day cure period. [Page 3, 3.1]\n2. Termination for Convenience: Client may terminate this Agreement for convenience upon 60 days prior written notice. [Page 3, 3.2]\n3. Consequences of Termination: Upon termination, Vendor shall return or permanently delete all Client datasets within 10 calendar days, and Client shall pay all fees accrued up to the termination date. [Page 3, 3.3]\n\nNote: There is no mention of immediate termination, insolvency, or grounds for immediate termination in the provided contract excerpts.",
+    "Penalty Clauses": "### Chunk 1 (Pages 1-4)\nBased on the provided contract excerpt, I found the following **Penalty Clauses**:\n\n1. **Late payment charges or interest rates**: Not Found in the Contract.\n2. **Breach-related penalties and service-credit deductions**: Not Found in the Contract.\n3. **Compensation or indemnification payment obligations tied to breach/default**: Not Found in the Contract.\n4. **Financial penalties and liquidated damages**: Not Found in the Contract.\n\nThe only penalty-related provision is:\n\n* **Consequences of Termination**: Upon termination, Client shall pay all fees accrued up to the termination date. (This is not a penalty clause in the classical sense, but rather a consequence of termination.)\n\nNote that there are no explicit penalty clauses mentioned in the contract excerpt, such as late payment charges, liquidated damages, or breach-related penalties.",
+    "Renewal Terms": "### Chunk 1 (Pages 1-4)\nHere are the extracted Renewal Terms:\n\n1. **Initial Term**: The initial term of this Agreement is 12 months from the Effective Date. [Page 4]\n2. **Automatic Renewal**: This Agreement shall automatically renew for successive 12-month periods. [Page 4]\n3. **Non-Renewal Notice Period**: Either party may issue written notice of non-renewal at least 45 days before the end of the then-current term. [Page 4]\n4. **Renewal Fees**: Fees on renewal may be reviewed by mutual written agreement. [Page 4]\n5. **Expiry Conditions**: Upon expiration of the initial term, this Agreement shall automatically renew for successive 12-month periods. [Page 4]\n\nNot Found in the Contract: \n\n- Automatic renewal triggers\n- Renewal or non-renewal notice periods\n- Expiry conditions and price-escalation terms on renewal",
+    "Flagged Risk Clauses": "DISCLAIMER: The risk flags below are AI-generated findings derived strictly from the uploaded contract text and require professional legal review before any decision or reliance.\n\n### Chunk 1 (Pages 1-4)\n[AI-Generated Finding - Requires Professional Legal Review]\n\n1. [Page 2] - Unbalanced Obligations: The Client's obligations are more specific and have clear deadlines (e.g., supplying sanitized sample datasets within 10 business days), whereas the Vendor's obligations are more general and have less stringent deadlines (e.g., providing technical support targeting 99.5% application availability during business hours). This imbalance may lead to uneven distribution of risk and responsibility.\n\n2. [Page 3] - Unusual Penalty Provisions: The 15-day cure period for material breach (3.1 Termination for Cause) is relatively short compared to the 30-day notice period for termination. This may create an uneven balance in the event of a breach, potentially favoring the party providing the notice.\n\n3. [Page 3] - Unusual Penalty Provisions: The 60-day prior written notice for Client-initiated termination (3.2 Termination for Convenience) is unusually long compared to the 30-day notice period for Vendor-initiated termination. This may create an uneven balance in the event of termination.\n\n4. [Page 4] - Missing or Unclear Provisions: The renewal terms (4. RENEWAL TERMS) do not specify the governing law or dispute resolution mechanism. This lack of clarity may lead to uncertainty and potential disputes.\n\n5. [Page 4] - Missing or Unclear Provisions: The liability and scope provisions (5. LIABILITY AND SCOPE PROVISIONS) do not specify the notice period for modifying the service scope. This lack of clarity may lead to uncertainty and potential disputes.\n\n6. [Page 2] - Unbalanced Obligations: The Client's obligation to pay undisputed quarterly invoices within 30 days of invoice receipt (2.2 Client Obligations) may create an uneven distribution of risk, as the Vendor's payment terms are not specified.\n\n7. [Page 4] - Uncapped Liability: The Vendor assumes uncapped liability for all indirect, special, and consequential damages arising out of or relating to this Agreement (5. LIABILITY AND SCOPE PROVISIONS). This may create an uneven balance in the event of a breach.\n\n8. [Page 2] - Unbalanced Obligations: The Vendor's obligation to provide technical support targeting 99.5% application availability during business hours (2.2 Client Obligations) may create an uneven distribution of risk, as the Client's obligation to supply sanitized sample datasets is more specific.\n\n9. [Page 3] - Unusual Penalty Provisions: The 10-day deadline for Vendor to return or permanently delete Client datasets upon termination (3.3 Consequences of Termination) is relatively short compared to the 30-day notice period for termination.\n\n10. [Page 4] - Missing or Unclear Provisions: The renewal terms do not specify the notice period for non-renewal. This lack of clarity may lead to uncertainty and potential disputes.\n\nNot Found in the Contract."
+  },
+  "generated_package_utc": "2026-12-24T01:32:38.269891+00:00"
+}

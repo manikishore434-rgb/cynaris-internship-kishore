@@ -1,0 +1,82 @@
+{
+  "contract_id": "contract_05",
+  "source_markdown": "p52_contract_5.md (synthetic equipment supply agreement)",
+  "rendered_pdf": "p52_contract_5.pdf",
+  "source_md_sha256": "630e93847985d0ca50b25ae42ba64fd723f3e4a844ccf286b61bf3fe9d08a96b",
+  "rendered_pdf_sha256": "5037c8b1b1424c4f312764db35f5e689ce5ab82633fadef55de12187f89fdce7",
+  "model": "llama3.2:3b",
+  "ollama_endpoint": "http://127.0.0.1:11434",
+  "page_count": 1,
+  "empty_pages": [],
+  "extracted_chars": 1825,
+  "chunk_count": 1,
+  "chunk_chars": 6000,
+  "overlap_chars": 600,
+  "num_predict": 640,
+  "elapsed_seconds": 272.13,
+  "total_ollama_calls": 6,
+  "http_success_calls": 6,
+  "truncated_calls": [],
+  "call_log": [
+    {
+      "call_index": 1,
+      "elapsed_seconds": 52.72,
+      "status": "http_200",
+      "prompt_chars": 2781,
+      "output_chars": 1149,
+      "num_predict": 640,
+      "done_reason": "stop",
+      "truncated": false
+    },
+    {
+      "call_index": 2,
+      "elapsed_seconds": 55.07,
+      "status": "http_200",
+      "prompt_chars": 2714,
+      "output_chars": 1394,
+      "num_predict": 640,
+      "done_reason": "stop",
+      "truncated": false
+    },
+    {
+      "call_index": 3,
+      "elapsed_seconds": 36.91,
+      "status": "http_200",
+      "prompt_chars": 2751,
+      "output_chars": 1073,
+      "num_predict": 640,
+      "done_reason": "stop",
+      "truncated": false
+    },
+    {
+      "call_index": 4,
+      "elapsed_seconds": 25.41,
+      "status": "http_200",
+      "prompt_chars": 2711,
+      "output_chars": 624,
+      "num_predict": 640,
+      "done_reason": "stop",
+      "truncated": false
+    },
+    {
+      "call_index": 5,
+      "elapsed_seconds": 30.93,
+      "status": "http_200",
+      "prompt_chars": 2681,
+      "output_chars": 754,
+      "num_predict": 640,
+      "done_reason": "stop",
+      "truncated": false
+    },
+    {
+      "call_index": 6,
+      "elapsed_seconds": 70.83,
+      "status": "http_200",
+      "prompt_chars": 2990,
+      "output_chars": 1862,
+      "num_predict": 640,
+      "done_reason": "stop",
+      "truncated": false
+    }
+  ]
+}

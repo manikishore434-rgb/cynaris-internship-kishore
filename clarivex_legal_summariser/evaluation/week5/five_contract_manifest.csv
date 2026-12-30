@@ -1,0 +1,6 @@
+contract_id,filename,document_type,split,pages,chars,chunks,model,http_calls,truncated_calls,active_seconds,has_key_fact_gt,key_fact_recall,source_provenance
+contract_01,common_paper_mutual_nda.pdf,public_real_template,public_validation,3,9069,2,llama3.2:3b,18/18,1,1123.42,False,N/A,verified_week3_run
+contract_02,representative_commercial_msa.pdf,anonymized_representative,representative_validation,6,6422,2,llama3.2:3b,18/18,4,1127.0,False,N/A,verified_week3_run
+contract_03,synthetic_dev_msa.pdf,synthetic_fixture,development,4,2246,1,llama3.2:3b,6/6,0,398.98,True,16/17,verified_week3_run
+contract_04,synthetic_heldout_supply.pdf,synthetic_fixture,held_out,4,2070,1,llama3.2:3b,6/6,0,335.35,True,16/17,verified_week3_run
+contract_05,p52_contract_5.md,synthetic_fixture_p52,held_out,1,1825,1,llama3.2:3b,6/6,0,272.13,True,18/20,live_week5_run

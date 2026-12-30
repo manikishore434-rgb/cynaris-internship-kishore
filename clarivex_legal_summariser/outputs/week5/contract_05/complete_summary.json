@@ -1,0 +1,83 @@
+{
+  "contract_id": "contract_05",
+  "filename": "p52_contract_5.md",
+  "title": "Equipment Supply Agreement (Synthetic p52_contract_5)",
+  "document_type": "synthetic_fixture_p52",
+  "split": "held_out",
+  "license_and_provenance": "Synthetic training contract from p52_data_dictionary.md (Alpha5 Pvt Ltd / Beta5 LLP)",
+  "model": "llama3.2:3b",
+  "inference_mode": "offline_local_ollama_http_127_0_0_1_11434",
+  "source_pdf_sha256": "5037c8b1b1424c4f312764db35f5e689ce5ab82633fadef55de12187f89fdce7",
+  "raw_report_path": "evaluation/week5/p52_contract_5_raw.md",
+  "raw_report_sha256": "410b6c9b899d27c6a27f96c216675803854504a20876587027b923e9853390a6",
+  "page_count": 1,
+  "empty_pages": [],
+  "extracted_chars": 1825,
+  "chunk_count": 1,
+  "elapsed_wall_seconds": 272.13,
+  "runtime_note": "272.13s active CPU",
+  "ollama_http_calls": 6,
+  "ollama_http_success": 6,
+  "ollama_truncated_calls": 0,
+  "expected_present_categories": [
+    "Executive Summary",
+    "Party-wise Obligations",
+    "Termination Clauses",
+    "Penalty Clauses",
+    "Renewal Terms",
+    "Flagged Risk Clauses"
+  ],
+  "expected_absent_categories": [],
+  "clause_presence_metrics": {
+    "tp": 6,
+    "fp": 0,
+    "tn": 0,
+    "fn": 0,
+    "per_category": {
+      "Executive Summary": "TP",
+      "Party-wise Obligations": "TP",
+      "Termination Clauses": "TP",
+      "Penalty Clauses": "TP",
+      "Renewal Terms": "TP",
+      "Flagged Risk Clauses": "TP"
+    }
+  },
+  "key_fact_metrics": {
+    "facts_matched": 18,
+    "facts_total": 20,
+    "key_fact_recall": 0.9,
+    "missed_facts": [
+      "Flagged Risk Clauses: '1 month'",
+      "Flagged Risk Clauses: 'unlimited'"
+    ]
+  },
+  "citation_audit": {
+    "total_page_tags": 22,
+    "valid_page_tags": 13,
+    "malformed_tags": [],
+    "out_of_range_tags": [
+      "Party-wise Obligations: [Page 4]",
+      "Party-wise Obligations: [Page 4]",
+      "Party-wise Obligations: [Page 2]",
+      "Party-wise Obligations: [Page 2]",
+      "Party-wise Obligations: [Page 2]",
+      "Party-wise Obligations: [Page 6]",
+      "Party-wise Obligations: [Page 6]",
+      "Party-wise Obligations: [Page 8]",
+      "Penalty Clauses: [Page 8]"
+    ],
+    "sections_with_citation": 3,
+    "citation_coverage_rate": 0.5,
+    "page_tag_validity_rate": 0.5909
+  },
+  "manual_audit_notes": "Fresh live llama3.2:3b execution on p52_contract_5.md via Week 3 analyse_contract_path(). Truncated calls: []. Key-fact recall: 18/20.",
+  "sections": {
+    "Executive Summary": "### Chunk 1 (Page 1)\n**Executive Summary**\n\n**Contract Purpose:** Equipment supply agreement between Alpha5 Pvt Ltd and Beta5 LLP.\n\n**Parties Involved:**\n- Alpha5 Pvt Ltd (Client)\n- Beta5 LLP (Provider)\n\n**Important Dates:**\n- Effective Date: Not specified\n- Signing Date: 1 June 2026\n- Term Start Date: Not specified\n- Term End Date: 36 months from signing date, with automatic renewal for 12 months unless objected to 60 days prior\n\n**Main Commercial Terms:**\n- Monthly Fee: Not specified\n- Payment Structure: Timely payment of undisputed invoices within 45 days\n- Scope Summary: Beta5 LLP delivers equipment supply scope as outlined in Schedule A\n\n**Overall Concise Summary:**\n- The agreement outlines the terms for equipment supply between Alpha5 Pvt Ltd and Beta5 LLP.\n- Beta5 LLP is responsible for delivering equipment and staff, while Alpha5 Pvt Ltd provides timely payment.\n- The term is 36 months, with automatic renewal unless either party objects 60 days prior.\n- Liquidated damages of 2% of the monthly fee per week, capped at 10% of annual value, apply for delays.\n- Liability is capped at 1 month(s) of fees for Beta5 LLP and unlimited for Alpha5 Pvt Ltd.",
+    "Party-wise Obligations": "### Chunk 1 (Page 1)\n**Party-wise Obligations**\n\n### Alpha5 Pvt Ltd\n\n* **Responsibilities and deliverables:**\n + Give timely access (no specific timeframe mentioned)\n + Pay undisputed invoices within 45 days ([Page 4])\n* **Payment obligations:**\n + Pay undisputed invoices within 45 days ([Page 4])\n* **Delivery obligations and service standards:**\n + Not specified\n* **Deadlines, milestones, and conditions:**\n + Not specified\n\n### Beta5 LLP\n\n* **Responsibilities and deliverables:**\n + Deliver the equipment supply scope in Schedule A ([Page 2])\n + Assign qualified staff ([Page 2])\n + Report progress monthly ([Page 2])\n* **Payment obligations:**\n + Not specified\n* **Delivery obligations and service standards:**\n + Not specified\n* **Deadlines, milestones, and conditions:**\n + Not specified\n\n### General Provisions\n\n* **Responsibilities and deliverables:**\n + Act in good faith ([Page 1, 3, 5, 7, 9, 11])\n + Maintain accurate records ([Page 1, 3, 5, 7, 9, 11])\n + Resolve routine questions through named representatives ([Page 1, 3, 5, 7, 9, 11])\n* **Payment obligations:**\n + Not specified\n* **Delivery obligations and service standards:**\n + Not specified\n* **Deadlines, milestones, and conditions:**\n + 60 days written notice for termination ([Page 6])\n + 15 days to cure material breach ([Page 6])\n + Delay attracts liquidated damages of 2% of monthly fee per week, capped at 10% of annual value ([Page 8])",
+    "Termination Clauses": "### Chunk 1 (Page 1)\nHere are the Termination Clauses extracted from the contract excerpts:\n\n1. Termination conditions:\n- Either party may terminate by giving 60 days written notice.\n- Either party may terminate immediately for material breach not cured in 15 days.\n\n2. Notice periods and cure periods:\n- 60 days written notice for termination.\n\n3. Grounds for immediate or breach-based termination:\n- Material breach not cured in 15 days.\n\n4. Consequences of termination:\n- Liquidated damages of 2% of the monthly fee per week, capped at 10% of annual value (delay attracts penalty).\n\nNote: The following termination terms were not found in the contract:\n- Consequences of termination (refunds, handback, survival clauses, outstanding payments)\n- Consequences of termination (specific details on refunds, handback, etc.)\n- Consequences of termination (specific details on outstanding payments)\n\nAlso, some sub-items were not specified, such as:\n- Consequences of termination (specific details on refunds, handback, etc.)\n- Consequences of termination (specific details on outstanding payments)",
+    "Penalty Clauses": "### Chunk 1 (Page 1)\nHere are the extracted penalty clauses:\n\n1. **Liquidated damages**: Delay attracts liquidated damages of 2% of the monthly fee per week, capped at 10% of annual value. ([Page 8])\n2. **Late payment charges**: Not specified.\n3. **Breach-related penalties**: Not specified.\n4. **Service-credit deductions**: Not specified.\n5. **Compensation or indemnification payment obligations**: Not specified.\n6. **Interest rates**: Not specified.\n\nNote: The contract does not contain any penalty clauses for late payment charges, breach-related penalties, service-credit deductions, or compensation or indemnification payment obligations.",
+    "Renewal Terms": "### Chunk 1 (Page 1)\nHere are the extracted Renewal Terms:\n\n1. **Contract duration / initial term**: 36 months (not specified, but implied as the initial term)\n2. **Renewal conditions and extension options**: The term renews automatically for 12 months unless either party objects 60 days before expiry.\n3. **Automatic renewal triggers**: Automatic renewal for 12 months unless either party objects 60 days before expiry.\n4. **Renewal or non-renewal notice periods**: 60 days (not specified, but implied as the notice period for objecting to renewal)\n5. **Expiry conditions**: Expiry occurs 60 days after the end of the initial 36-month term.\n6. **Price-escalation terms on renewal**: Not specified.\n\nNote: The contract does not specify any price-escalation terms on renewal.",
+    "Flagged Risk Clauses": "DISCLAIMER: The risk flags below are AI-generated findings derived strictly from the uploaded contract text and require professional legal review before any decision or reliance.\n\n### Chunk 1 (Page 1)\n[AI-Generated Finding - Requires Professional Legal Review] [Page 1]\n\n1. Potential compliance concern: The contract does not specify which laws or regulations govern the agreement. This could lead to disputes over jurisdiction and applicable laws.\n\n2. [AI-Generated Finding - Requires Professional Legal Review] [Page 1]\n\n3. Unbalanced obligations: The contract does not specify how the monthly fee is calculated or what constitutes a material breach. This could lead to disputes over the interpretation of the obligations.\n\n4. [AI-Generated Finding - Requires Professional Legal Review] [Page 1]\n\n5. Unusual penalty provisions: The liquidated damages provision of 2% of the monthly fee per week, capped at 10% of annual value, may be considered excessive and could be subject to challenge.\n\n6. [AI-Generated Finding - Requires Professional Legal Review] [Page 1]\n\n7. Missing or unclear provisions: The contract does not specify how notice of termination or material breach should be given, or what constitutes a written notice.\n\n8. [AI-Generated Finding - Requires Professional Legal Review] [Page 1]\n\n9. Potential regulatory concern: The contract does not specify which laws or regulations govern the agreement, particularly in relation to the liability cap.\n\n10. [AI-Generated Finding - Requires Professional Legal Review] [Page 1]\n\n11. Unbalanced obligations: The contract does not specify how the monthly fee is calculated or what constitutes a material breach. This could lead to disputes over the interpretation of the obligations.\n\n12. [AI-Generated Finding - Requires Professional Legal Review] [Page 1]\n\n13. [AI-Generated Finding - Requires Professional Legal Review] [Page 1]\n\n14. [AI-Generated Finding - Requires Professional Legal Review] [Page 1]\n\n15. [AI-Generated Finding - Requires Professional Legal Review] [Page 1]\n\nNot Found in the Contract."
+  },
+  "generated_package_utc": "2026-12-30T02:22:16.220636+00:00"
+}
