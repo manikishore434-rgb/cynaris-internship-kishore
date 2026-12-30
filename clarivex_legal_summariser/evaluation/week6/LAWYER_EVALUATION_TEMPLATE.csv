@@ -1,0 +1,7 @@
+reviewer_id,reviewer_role,contract_id,output_category,evaluation_date,factual_correctness,summary_completeness,clause_extraction_accuracy,source_citation_correctness,risk_identification_quality,clarity_and_readability,comments
+,,,Executive Summary,,,,,,,,PENDING_HUMAN_INPUT
+,,,Party-wise Obligations,,,,,,,,PENDING_HUMAN_INPUT
+,,,Termination Clauses,,,,,,,,PENDING_HUMAN_INPUT
+,,,Penalty Clauses,,,,,,,,PENDING_HUMAN_INPUT
+,,,Renewal Terms,,,,,,,,PENDING_HUMAN_INPUT
+,,,Flagged Risk Clauses,,,,,,,,PENDING_HUMAN_INPUT

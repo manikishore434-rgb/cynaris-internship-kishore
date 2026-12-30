@@ -1,0 +1,7 @@
+reviewer_id,reviewer_role,contract_id,output_category,evaluation_date,factual_correctness,summary_completeness,clause_extraction_accuracy,source_citation_correctness,risk_identification_quality,clarity_and_readability,comments
+L1,,contract_05_p52_contract_5.md,Executive Summary,,,,,,,,PENDING_HUMAN_INPUT
+L1,,contract_05_p52_contract_5.md,Party-wise Obligations,,,,,,,,PENDING_HUMAN_INPUT
+L1,,contract_05_p52_contract_5.md,Termination Clauses,,,,,,,,PENDING_HUMAN_INPUT
+L1,,contract_05_p52_contract_5.md,Penalty Clauses,,,,,,,,PENDING_HUMAN_INPUT
+L1,,contract_05_p52_contract_5.md,Renewal Terms,,,,,,,,PENDING_HUMAN_INPUT
+L1,,contract_05_p52_contract_5.md,Flagged Risk Clauses,,,,,,,,PENDING_HUMAN_INPUT

@@ -1,0 +1,7 @@
+model,split,contracts,answer_key_rows,presence_accuracy,exact_match_recall_acc,exact_tp,exact_fp,exact_fn,exact_precision,exact_recall,exact_f1,overlap85_tp,overlap85_fp,overlap85_fn,overlap85_precision,overlap85_recall,overlap85_f1,section_citation_accuracy,section_citation_counts,ungrounded_rejected
+baseline_hybrid_rules,development,4,24,1.0,1.0,24,0,0,1.0,1.0,1.0,24,0,0,1.0,1.0,1.0,1.0,24/24,0
+baseline_hybrid_rules,held_out,1,6,1.0,1.0,6,0,0,1.0,1.0,1.0,6,0,0,1.0,1.0,1.0,1.0,6/6,0
+baseline_hybrid_rules,all_5,5,30,1.0,1.0,30,0,0,1.0,1.0,1.0,30,0,0,1.0,1.0,1.0,1.0,30/30,0
+ollama_llama3.2:3b_robust,development,4,24,1.0,0.875,21,12,3,0.6364,0.875,0.7368,23,10,1,0.697,0.9583,0.807,0.8788,29/33,6
+ollama_llama3.2:3b_robust,held_out,1,6,1.0,1.0,6,4,0,0.6,1.0,0.75,6,4,0,0.6,1.0,0.75,0.9,9/10,1
+ollama_llama3.2:3b_robust,all_5,5,30,1.0,0.9,27,16,3,0.6279,0.9,0.7397,29,14,1,0.6744,0.9667,0.7945,0.8837,38/43,7
